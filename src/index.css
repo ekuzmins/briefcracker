@@ -2325,37 +2325,3 @@ html:not(.fonts-ready) .hero-logo h1 > span {
     animation: none;
   }
 }
-
-/* ---------- Film grain over the whole page ---------- */
-
-body::after {
-  content: "";
-  position: fixed;
-  inset: -50%;
-  z-index: 9999;
-  pointer-events: none;
-  background-image: url("/assets/grain.png");
-  background-size: 256px 256px;
-  mix-blend-mode: overlay;
-  opacity: 0.07;
-  animation: film-grain 1.6s steps(9) infinite;
-}
-
-@keyframes film-grain {
-  0% { transform: translate(0, 0); }
-  11% { transform: translate(-7%, 4%); }
-  22% { transform: translate(5%, -9%); }
-  33% { transform: translate(-11%, -3%); }
-  44% { transform: translate(8%, 7%); }
-  55% { transform: translate(-4%, 11%); }
-  66% { transform: translate(10%, -5%); }
-  77% { transform: translate(-9%, 8%); }
-  88% { transform: translate(3%, -11%); }
-  100% { transform: translate(0, 0); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  body::after {
-    animation: none;
-  }
-}
