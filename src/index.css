@@ -558,12 +558,17 @@ html:not(.fonts-ready) .hero-logo h1 > span {
   background: var(--ink);
 }
 
+/* Twinkles like the logo stars (same timing and keyframes) */
 .works-star {
   position: absolute;
   top: 74px;
   right: 5.56%;
   width: 25px;
   height: 25px;
+  opacity: 0;
+  transform-origin: center;
+  will-change: opacity, transform;
+  animation: logo-star-first 5.2s cubic-bezier(0.22, 1, 0.36, 1) infinite both;
 }
 
 .works-intro {
@@ -2174,7 +2179,8 @@ html:not(.fonts-ready) .hero-logo h1 > span {
     display: none;
   }
 
-  .logo-star {
+  .logo-star,
+  .works-star {
     opacity: 1;
     animation: none;
   }
