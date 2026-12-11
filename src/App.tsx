@@ -1,4 +1,4 @@
-import { type PointerEvent as ReactPointerEvent, type SyntheticEvent, useEffect, useRef, useState } from "react";
+import { type SyntheticEvent, useEffect, useRef, useState } from "react";
 import { type Project, findProject, paragraphs, projectVideos, projects } from "./projects";
 
 const assets = "/assets";
@@ -28,30 +28,66 @@ function scrollToSection(event: { preventDefault: () => void }, id: string) {
   });
 }
 
-function bendHeroImage(event: ReactPointerEvent<HTMLElement>) {
-  if (!window.matchMedia("(hover: hover) and (pointer: fine) and (min-width: 621px)").matches) {
-    return;
-  }
+/**
+ * Layered depth on the hero image: background, nutcracker and paper scraps
+ * move by different amounts. Mouse on desktop, page scroll on phones.
+ */
+function useHeroDepth(heroRef: { current: HTMLElement | null }) {
+  useEffect(() => {
+    const hero = heroRef.current;
+    if (!hero || prefersReducedMotion()) return;
 
-  const hero = event.currentTarget;
-  const bounds = hero.getBoundingClientRect();
-  const x = (event.clientX - bounds.left) / bounds.width;
-  const y = (event.clientY - bounds.top) / bounds.height;
+    const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+    const target = { x: 0, y: 0 };
+    const current = { x: 0, y: 0 };
+    let frame = 0;
 
-  hero.style.setProperty("--hero-shift-x", `${(x - 0.5) * 14}px`);
-  hero.style.setProperty("--hero-shift-y", `${(y - 0.5) * 10}px`);
-  hero.style.setProperty("--hero-rotate-x", `${(0.5 - y) * 1.8}deg`);
-  hero.style.setProperty("--hero-rotate-y", `${(x - 0.5) * 2.2}deg`);
-  hero.style.setProperty("--hero-follow-duration", "160ms");
-}
+    const render = () => {
+      current.x += (target.x - current.x) * 0.08;
+      current.y += (target.y - current.y) * 0.08;
+      hero.style.setProperty("--mx", current.x.toFixed(4));
+      hero.style.setProperty("--my", current.y.toFixed(4));
+      const settled =
+        Math.abs(target.x - current.x) < 0.001 && Math.abs(target.y - current.y) < 0.001;
+      frame = settled ? 0 : requestAnimationFrame(render);
+    };
+    const start = () => {
+      if (!frame) frame = requestAnimationFrame(render);
+    };
 
-function resetHeroImage(event: ReactPointerEvent<HTMLElement>) {
-  const hero = event.currentTarget;
-  hero.style.setProperty("--hero-shift-x", "0px");
-  hero.style.setProperty("--hero-shift-y", "0px");
-  hero.style.setProperty("--hero-rotate-x", "0deg");
-  hero.style.setProperty("--hero-rotate-y", "0deg");
-  hero.style.setProperty("--hero-follow-duration", "520ms");
+    const onMove = (event: PointerEvent) => {
+      const image = hero.querySelector(".hero-image") as HTMLElement | null;
+      const bounds = (image ?? hero).getBoundingClientRect();
+      // -1 .. 1 around the centre of the picture, a bit beyond its edges
+      target.x = Math.max(-1, Math.min(1, ((event.clientX - bounds.left) / bounds.width) * 2 - 1));
+      target.y = Math.max(-1, Math.min(1, ((event.clientY - bounds.top) / bounds.height) * 2 - 1));
+      start();
+    };
+    const onLeave = () => {
+      target.x = 0;
+      target.y = 0;
+      start();
+    };
+    const onScroll = () => {
+      const progress = Math.min(1, window.scrollY / Math.max(1, hero.offsetHeight));
+      target.x = 0;
+      target.y = progress;
+      start();
+    };
+
+    if (finePointer) {
+      hero.addEventListener("pointermove", onMove);
+      hero.addEventListener("pointerleave", onLeave);
+    } else {
+      window.addEventListener("scroll", onScroll, { passive: true });
+    }
+    return () => {
+      cancelAnimationFrame(frame);
+      hero.removeEventListener("pointermove", onMove);
+      hero.removeEventListener("pointerleave", onLeave);
+      window.removeEventListener("scroll", onScroll);
+    };
+  }, [heroRef]);
 }
 
 function Star({ className, muted = false }: { className: string; muted?: boolean }) {
@@ -153,14 +189,12 @@ function LandingPage({
   openProject: (slug: string) => void;
   goHome: () => void;
 }) {
+  const heroRef = useRef<HTMLElement | null>(null);
+  useHeroDepth(heroRef);
+
   return (
     <main>
-      <section
-        className="hero"
-        aria-labelledby="page-title"
-        onPointerMove={bendHeroImage}
-        onPointerLeave={resetHeroImage}
-      >
+      <section className="hero" aria-labelledby="page-title" ref={heroRef}>
         <header className="site-header" data-reveal="text">
           <a
             className="brand"
@@ -226,19 +260,16 @@ function LandingPage({
           </a>
         </div>
 
-        <div className="hero-image">
-          <picture>
-            <source srcSet={`${assets}/179aa.webp`} type="image/webp" />
-            <img
-              src={`${assets}/179aa.png`}
-              width="2368"
-              height="1776"
-              loading="eager"
-              fetchPriority="high"
-              decoding="async"
-              alt="Red nutcracker standing among paper scraps"
-            />
-          </picture>
+        <div className="hero-image" role="img" aria-label="Red nutcracker standing among paper scraps">
+          <div className="hero-layer hero-layer-bg">
+            <img src={`${assets}/hero-bg.webp`} width="2368" height="1776" alt="" fetchPriority="high" />
+          </div>
+          <div className="hero-layer hero-layer-figure">
+            <img src={`${assets}/hero-figure.webp`} width="2368" height="1776" alt="" fetchPriority="high" />
+          </div>
+          <div className="hero-layer hero-layer-scraps">
+            <img src={`${assets}/hero-scraps.webp`} width="2368" height="1776" alt="" />
+          </div>
         </div>
       </section>
 
