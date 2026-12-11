@@ -132,6 +132,11 @@
 }
 
 .hero {
+  --hero-shift-x: 0px;
+  --hero-shift-y: 0px;
+  --hero-rotate-x: 0deg;
+  --hero-rotate-y: 0deg;
+  --hero-follow-duration: 520ms;
 
   position: relative;
   display: grid;
@@ -463,40 +468,25 @@ html:not(.fonts-ready) .hero-logo h1 > span {
   height: 100%;
   overflow: hidden;
   background: #555b37;
-  perspective: 1400px;
+  perspective: 1200px;
 }
 
-/* Three layers of the same photo: wall, nutcracker, paper scraps.
-   --mx / --my go from -1 to 1 (set by the mouse, or by scrolling on phones). */
-.hero-layer {
-  position: absolute;
-  inset: 0;
-  will-change: transform;
+.hero-image picture {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 
 .hero-image img {
-  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
   object-position: center top;
-}
-
-/* Wall: furthest away, moves against the mouse */
-.hero-layer-bg {
-  transform: translate3d(calc(var(--mx, 0) * -14px), calc(var(--my, 0) * -9px), 0) scale(1.07);
-}
-
-/* Nutcracker: follows the mouse and turns slightly towards it */
-.hero-layer-figure {
-  transform: translate3d(calc(var(--mx, 0) * 16px), calc(var(--my, 0) * 8px), 0)
-    rotateY(calc(var(--mx, 0) * 5deg)) rotateX(calc(var(--my, 0) * -3deg)) scale(1.07);
-  transform-origin: 50% 80%;
-}
-
-/* Paper scraps: closest, move the most */
-.hero-layer-scraps {
-  transform: translate3d(calc(var(--mx, 0) * 32px), calc(var(--my, 0) * 14px), 0) scale(1.07);
+  transform: translate3d(var(--hero-shift-x), var(--hero-shift-y), 0) rotateX(var(--hero-rotate-x))
+    rotateY(var(--hero-rotate-y)) scale(1.025);
+  transform-origin: 50% 55%;
+  transition: transform var(--hero-follow-duration) cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
 }
 
 .about {
@@ -1262,6 +1252,10 @@ html:not(.fonts-ready) .hero-logo h1 > span {
 }
 
 @media (max-width: 620px) {
+  .hero-image img {
+    transform: none;
+    transition: none;
+  }
 
   .hero {
     display: block;
