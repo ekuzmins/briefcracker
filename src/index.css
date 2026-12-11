@@ -1738,13 +1738,14 @@ html:not(.fonts-ready) .hero-logo h1 > span {
     top: auto;
     left: auto;
     width: 100%;
-    height: 400px;
+    height: 440px;
   }
 
+  /* Zoomed in so the nutcracker fills more of the frame */
   main:not(.project-page) .hero-image img {
     width: 100%;
-    height: 433.333px;
-    margin-top: -33px;
+    height: 540px;
+    margin-top: -54px;
     object-fit: cover;
     object-position: center top;
   }
