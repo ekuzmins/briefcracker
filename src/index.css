@@ -137,9 +137,6 @@
   --hero-rotate-x: 0deg;
   --hero-rotate-y: 0deg;
   --hero-follow-duration: 900ms;
-  --hero-light-x: 50%;
-  --hero-light-y: 40%;
-  --hero-light-opacity: 0;
   --hero-scale: 1.025;
 
   position: relative;
@@ -475,21 +472,6 @@ html:not(.fonts-ready) .hero-logo h1 > span {
   perspective: 900px;
 }
 
-/* Soft light reflection that follows the mouse, like light on glossy paper */
-.hero-image::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: radial-gradient(
-    circle at var(--hero-light-x) var(--hero-light-y),
-    rgb(255 248 225 / 0.16),
-    rgb(255 248 225 / 0) 45%
-  );
-  opacity: var(--hero-light-opacity);
-  transition: opacity 600ms ease;
-  mix-blend-mode: soft-light;
-}
 
 .hero-image picture {
   display: block;
