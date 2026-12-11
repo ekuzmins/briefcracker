@@ -140,8 +140,8 @@
 
   position: relative;
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  height: 100svh;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  min-height: 100svh;
   color: var(--cream);
   background: var(--red);
 }
@@ -183,14 +183,23 @@
   opacity: 0.6;
 }
 
+/* Text and arrow flow under the logo. On a normal screen the text starts at
+   59.25% of the screen height (as in the design); if the logo or longer
+   wrapping needs more room, the hero grows instead of overlapping. */
 .hero-copy {
+  --logo-h: clamp(71px, calc((44.725vw - 32px) * 155 / 557), 155px);
+
   position: relative;
+  display: flex;
   min-width: 0;
+  flex-direction: column;
+  padding-top: max(59.25svh, calc(29.25svh + var(--logo-h) + 40px));
+  padding-bottom: 5svh;
 }
 
 .hero-logo {
   position: absolute;
-  top: 29.25%;
+  top: 29.25svh;
   left: 10.55%;
   width: 557px;
   height: 155px;
@@ -419,24 +428,24 @@ html:not(.fonts-ready) .hero-logo h1 > span {
 }
 
 .hero-description {
-  position: absolute;
-  top: 59.25%;
-  left: 11.1%;
+  position: relative;
   width: 425px;
   max-width: 72%;
+  margin: 0 0 32px 11.1%;
   font-family: "DM Sans:Regular", sans-serif;
-  font-size: 24px;
+  font-size: clamp(17px, 1.667vw, 24px);
   font-variation-settings: "opsz" 14;
   font-weight: 400;
   line-height: normal;
 }
 
 .down-arrow {
-  position: absolute;
-  right: 44%;
-  bottom: 5%;
+  position: relative;
+  display: block;
+  flex: none;
   width: 45px;
   height: 56px;
+  margin: auto 0 0 calc(56% - 45px);
   will-change: opacity, transform;
   animation: scroll-arrow-pulse 1.8s cubic-bezier(0.45, 0, 0.2, 1) infinite;
 }
@@ -482,8 +491,8 @@ html:not(.fonts-ready) .hero-logo h1 > span {
 
 .about {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  height: 606px;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  min-height: 606px;
   overflow: hidden;
   background: var(--cream);
 }
@@ -506,8 +515,14 @@ html:not(.fonts-ready) .hero-logo h1 > span {
   transform: translateY(20.3%);
 }
 
+/* Texts stack in normal flow so longer wrapping never overlaps.
+   At 1440px this reproduces the original 101px / 341px positions. */
 .about-copy {
   position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(40px, 6.25vw, 90px);
+  padding: 101px 30px 72px 12px;
   font-family: "Fraunces:Regular", serif;
   font-variation-settings:
     "SOFT" 0,
@@ -517,13 +532,10 @@ html:not(.fonts-ready) .hero-logo h1 > span {
 }
 
 .about-first {
-  position: absolute;
-  top: 341px;
-  left: 12px;
   width: 435px;
   max-width: 90%;
   font-family: "DM Sans:Regular", sans-serif;
-  font-size: 26px;
+  font-size: clamp(18px, 1.806vw, 26px);
   font-variation-settings: "opsz" 14;
   font-weight: 400;
   letter-spacing: 0;
@@ -531,12 +543,10 @@ html:not(.fonts-ready) .hero-logo h1 > span {
 }
 
 .about-second {
-  position: absolute;
-  top: 101px;
-  left: 12px;
+  order: -1;
   width: 627px;
   max-width: 95%;
-  font-size: 40px;
+  font-size: clamp(28px, 2.778vw, 40px);
   line-height: normal;
 }
 
@@ -1110,7 +1120,7 @@ html:not(.fonts-ready) .hero-logo h1 > span {
   }
 
   .hero-description {
-    left: 8%;
+    margin-left: 8%;
   }
 
   .about-character img {
@@ -1650,6 +1660,7 @@ html:not(.fonts-ready) .hero-logo h1 > span {
   main:not(.project-page) .hero {
     display: block;
     height: auto;
+    min-height: 0;
     overflow: visible;
   }
 
@@ -1755,6 +1766,7 @@ html:not(.fonts-ready) .hero-logo h1 > span {
   main:not(.project-page) .about {
     display: flex;
     height: auto;
+    min-height: 0;
     flex-direction: column-reverse;
     padding: 48px 24px 0;
   }
