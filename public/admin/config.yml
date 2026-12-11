@@ -55,7 +55,8 @@ collections:
       - name: cover
         label: Main image
         widget: image
-        hint: Used on the Works card and at the top of the project page. Landscape images work best on the card.
+        required: false
+        hint: Optional. Used on the Works card and at the top of the project page (landscape works best). Without it, the card shows a plain panel and the story uses the full width.
 
       - name: coverAlt
         label: Main image description
@@ -91,20 +92,26 @@ collections:
         required: false
         hint: One award per line.
 
-      - name: videoUrl
-        label: YouTube video link
-        widget: string
+      - name: videos
+        label: Videos
+        label_singular: Video
+        widget: list
         required: false
-        hint: Paste any YouTube link. Leave empty if the project has no video.
-
-      - name: videoPoster
-        label: Video preview image
-        widget: image
-        required: false
-        hint: Shown with the play button before the video starts. If empty, the main image is used.
+        hint: Add as many YouTube videos as you need, or none. They are shown in this order, above the images.
+        summary: "{{fields.url}}"
+        fields:
+          - name: url
+            label: YouTube link
+            widget: string
+            hint: Paste any YouTube link.
+          - name: poster
+            label: Preview image
+            widget: image
+            required: false
+            hint: Shown with the play button before the video starts. If empty, the video's own YouTube thumbnail is used.
 
       - name: gallery
-        label: Images below the video
+        label: Images below the videos
         label_singular: Image
         widget: list
         required: false

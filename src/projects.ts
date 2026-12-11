@@ -3,6 +3,7 @@
 // URL slug, e.g. content/projects/energy-vampires.json -> /projects/energy-vampires
 
 export type GalleryItem = { image: string; alt?: string };
+export type VideoItem = { url: string; poster?: string };
 
 export type Project = {
   slug: string;
@@ -10,13 +11,15 @@ export type Project = {
   pageTitle?: string;
   order?: number;
   draft?: boolean;
-  cover: string;
+  cover?: string;
   coverAlt?: string;
   story?: string;
   role?: string;
   client?: string;
   agency?: string;
   awards?: string;
+  videos?: VideoItem[];
+  /** Older single-video fields, still read if present */
   videoUrl?: string;
   videoPoster?: string;
   gallery?: GalleryItem[];
@@ -54,4 +57,13 @@ export function paragraphs(text: string | undefined): string[] {
     .split(/\n\s*\n/)
     .map((part) => part.trim())
     .filter(Boolean);
+}
+
+/** All playable videos of a project (empty or broken links are skipped). */
+export function projectVideos(project: Project): { id: string; poster?: string }[] {
+  const list: VideoItem[] = [...(project.videos ?? [])];
+  if (project.videoUrl) list.unshift({ url: project.videoUrl, poster: project.videoPoster });
+  return list
+    .map((video) => ({ id: youtubeId(video?.url) ?? "", poster: video?.poster || undefined }))
+    .filter((video) => video.id);
 }

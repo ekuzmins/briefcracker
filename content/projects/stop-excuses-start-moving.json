@@ -10,8 +10,12 @@
   "client": "Latvian Public Service Media",
   "agency": "Magic",
   "awards": "Baltic Best - Bronze\nMi:t&Links - Silver, Bronze",
-  "videoUrl": "https://www.youtube.com/watch?v=JYC6IRUwubU",
-  "videoPoster": "/uploads/Screenshot 2026-12-11 at 17.41.40.png",
+  "videos": [
+    {
+      "url": "https://www.youtube.com/watch?v=JYC6IRUwubU",
+      "poster": "/uploads/stop-excuses-video-poster.jpg"
+    }
+  ],
   "gallery": [
     {
       "image": "/uploads/stop-excuses-posters.jpg",

@@ -1,5 +1,5 @@
-import { type PointerEvent as ReactPointerEvent, useEffect, useRef, useState } from "react";
-import { type Project, findProject, paragraphs, projects, youtubeId } from "./projects";
+import { type PointerEvent as ReactPointerEvent, type SyntheticEvent, useEffect, useRef, useState } from "react";
+import { type Project, findProject, paragraphs, projectVideos, projects } from "./projects";
 
 const assets = "/assets";
 
@@ -282,8 +282,12 @@ function LandingPage({
                   openProject(project.slug);
                 }}
               >
-                <div className="project-image">
-                  <img src={project.cover} alt={project.coverAlt ?? ""} loading="lazy" />
+                <div className={`project-image ${project.cover ? "" : "project-image-empty"}`}>
+                  {project.cover ? (
+                    <img src={project.cover} alt={project.coverAlt ?? ""} loading="lazy" />
+                  ) : (
+                    <img className="project-image-star" src={`${assets}/1d81a.svg`} alt="" />
+                  )}
                 </div>
                 <h2>{project.title}</h2>
               </a>
@@ -318,6 +322,59 @@ function ProjectFooter() {
   return <SiteFooter id="project-contacts" project />;
 }
 
+function ProjectVideo({
+  videoId,
+  poster,
+  title,
+}: {
+  videoId: string;
+  poster?: string;
+  title: string;
+}) {
+  const [playing, setPlaying] = useState(false);
+  const [loaded, setLoaded] = useState(false);
+  // No preview image chosen -> use the video's own YouTube thumbnail
+  const [still, setStill] = useState(
+    poster || `https://i.ytimg.com/vi/${videoId}/maxresdefault.jpg`,
+  );
+  const fallBack = () => {
+    const small = `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`;
+    if (still !== small) setStill(small);
+  };
+  // YouTube answers a missing HD thumbnail with a tiny grey 120px image
+  const checkSize = (event: SyntheticEvent<HTMLImageElement>) => {
+    if (!poster && event.currentTarget.naturalWidth <= 120) fallBack();
+  };
+
+  return (
+    <div className="featured-media" data-reveal="media">
+      {playing ? (
+        <div className={`video-inline ${loaded ? "is-loaded" : ""}`}>
+          <img className="video-inline-poster" src={still} alt="" onError={fallBack} onLoad={checkSize} />
+          <iframe
+            src={`https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&rel=0&playsinline=1`}
+            title={title}
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerPolicy="strict-origin-when-cross-origin"
+            allowFullScreen
+            onLoad={() => setLoaded(true)}
+          />
+        </div>
+      ) : (
+        <button
+          className="video-trigger"
+          type="button"
+          aria-label={`Play ${title}`}
+          onClick={() => setPlaying(true)}
+        >
+          <img className="video-poster" src={still} alt="" loading="lazy" onError={fallBack} onLoad={checkSize} />
+          <img className="play-icon" src={`${assets}/6f718.svg`} width="107" height="107" alt="" />
+        </button>
+      )}
+    </div>
+  );
+}
+
 function ProjectPage({
   project,
   onBack,
@@ -327,10 +384,8 @@ function ProjectPage({
   onBack: () => void;
   onHome: () => void;
 }) {
-  const [videoPlaying, setVideoPlaying] = useState(false);
-  const [videoLoaded, setVideoLoaded] = useState(false);
-  const videoId = youtubeId(project.videoUrl);
-  const poster = project.videoPoster || project.cover;
+  const videos = projectVideos(project);
+  const story = paragraphs(project.story);
   const facts = [
     ["My role:", project.role],
     ["Client:", project.client],
@@ -338,10 +393,11 @@ function ProjectPage({
     ["Awards:", project.awards],
   ].filter(([, value]) => value && value.trim()) as [string, string][];
   const gallery = (project.gallery ?? []).filter((item) => item?.image);
+  const hasMedia = videos.length > 0 || gallery.length > 0;
 
   return (
     <main className="project-page">
-      <section className="project-intro">
+      <section className={`project-intro ${project.cover ? "" : "no-hero-image"}`}>
         <header className="site-header" data-reveal="text">
           <a
             className="brand"
@@ -376,14 +432,18 @@ function ProjectPage({
         <h1 data-reveal="text" data-reveal-delay="80">
           {project.pageTitle || project.title}
         </h1>
-        <div className="project-story" data-reveal="text" data-reveal-delay="140">
-          {paragraphs(project.story).map((text, index) => (
-            <p key={index}>{text}</p>
-          ))}
-        </div>
-        <div className="project-hero-image" data-reveal="media" data-reveal-delay="160">
-          <img src={project.cover} alt={project.coverAlt ?? ""} />
-        </div>
+        {story.length > 0 && (
+          <div className="project-story" data-reveal="text" data-reveal-delay="140">
+            {story.map((text, index) => (
+              <p key={index}>{text}</p>
+            ))}
+          </div>
+        )}
+        {project.cover && (
+          <div className="project-hero-image" data-reveal="media" data-reveal-delay="160">
+            <img src={project.cover} alt={project.coverAlt ?? ""} />
+          </div>
+        )}
         {facts.length > 0 && (
           <dl className="project-facts" data-reveal="text">
             {facts.map(([label, value]) => (
@@ -396,40 +456,16 @@ function ProjectPage({
         )}
       </section>
 
+      {hasMedia && (
       <section className="project-media">
-        {videoId && (
-          <div className="featured-media" data-reveal="media">
-            {videoPlaying ? (
-              <div className={`video-inline ${videoLoaded ? "is-loaded" : ""}`}>
-                <img className="video-inline-poster" src={poster} alt="" />
-                <iframe
-                  src={`https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&rel=0&playsinline=1`}
-                  title={`${project.title} video`}
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                  referrerPolicy="strict-origin-when-cross-origin"
-                  allowFullScreen
-                  onLoad={() => setVideoLoaded(true)}
-                />
-              </div>
-            ) : (
-              <button
-                className="video-trigger"
-                type="button"
-                aria-label={`Play the ${project.title} video`}
-                onClick={() => setVideoPlaying(true)}
-              >
-                <img className="video-poster" src={poster} alt="" />
-                <img
-                  className="play-icon"
-                  src={`${assets}/6f718.svg`}
-                  width="107"
-                  height="107"
-                  alt=""
-                />
-              </button>
-            )}
-          </div>
-        )}
+        {videos.map((video, index) => (
+          <ProjectVideo
+            key={`${video.id}-${index}`}
+            videoId={video.id}
+            poster={video.poster}
+            title={videos.length > 1 ? `${project.title} video ${index + 1}` : `${project.title} video`}
+          />
+        ))}
         {gallery.map((item, index) => (
           <img
             className="campaign-posters"
@@ -442,6 +478,7 @@ function ProjectPage({
         ))}
         <BackLink onBack={onBack} dark />
       </section>
+      )}
 
       <ProjectFooter />
     </main>

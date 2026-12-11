@@ -2193,3 +2193,39 @@ html:not(.fonts-ready) .hero-logo h1 > span {
     aspect-ratio: auto;
   }
 }
+
+/* ---------- Missing content: nothing empty is shown ---------- */
+
+/* Works card without a main image: plain olive panel with a small star */
+.project-image-empty {
+  display: grid;
+  place-items: center;
+  background: #59683f;
+  transition: filter 500ms ease;
+}
+
+.project-image-empty .project-image-star {
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+  opacity: 0.85;
+}
+
+.project > a:hover .project-image-empty,
+.project > a:focus-visible .project-image-empty {
+  filter: brightness(0.85);
+}
+
+.project > a:hover .project-image-empty img,
+.project > a:focus-visible .project-image-empty img {
+  filter: none;
+  transform: none;
+}
+
+/* Project page without a main image: the story uses the wider space */
+@media (min-width: 621px) {
+  .no-hero-image .project-story {
+    grid-column: 1 / -1;
+    max-width: 62vw;
+  }
+}
