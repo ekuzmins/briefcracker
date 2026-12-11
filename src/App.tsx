@@ -249,7 +249,7 @@ function LandingPage({
       </section>
 
       <section className="about" id="about">
-        <div className="about-character" data-reveal="media">
+        <div className="about-character" data-reveal="peek">
           <img src={`${assets}/b543e.png`} alt="Nutcracker close-up" />
         </div>
         <div className="about-copy">
@@ -571,11 +571,14 @@ export default function App() {
         (entries) => {
           entries.forEach((entry) => {
             if (!entry.isIntersecting) return;
+            // The About nutcracker rises only once most of its spot is on screen
+            const element = entry.target as HTMLElement;
+            if (element.dataset.reveal === "peek" && entry.intersectionRatio < 0.75) return;
             entry.target.classList.add("is-visible");
             observer?.unobserve(entry.target);
           });
         },
-        { threshold: 0.14, rootMargin: "0px 0px -8% 0px" },
+        { threshold: [0.14, 0.5, 0.75, 1], rootMargin: "0px 0px -8% 0px" },
       );
 
       elements.forEach((element) => {
