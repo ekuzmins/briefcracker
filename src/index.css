@@ -492,16 +492,18 @@ html:not(.fonts-ready) .hero-logo h1 > span {
   position: relative;
 }
 
+/* Keeps its proportions at any width; anchored to the section bottom with
+   the lowest ~20% hidden, the same crop as the original 390px layout. */
 .about-character img {
   position: absolute;
-  top: 192px;
+  bottom: 0;
   left: 19.7%;
   width: 390px;
   max-width: 58%;
-  height: 519.73px;
-  object-fit: fill;
-  object-position: top;
-  clip-path: inset(0 0 80.73px 0);
+  height: auto;
+  aspect-ratio: 864 / 1152;
+  object-fit: cover;
+  transform: translateY(20.3%);
 }
 
 .about-copy {
@@ -1793,6 +1795,9 @@ html:not(.fonts-ready) .hero-logo h1 > span {
   main:not(.project-page) .about-character img {
     position: absolute;
     top: 0;
+    bottom: auto;
+    aspect-ratio: auto;
+    transform: none;
     right: auto;
     left: -0.07%;
     width: 100.14%;
