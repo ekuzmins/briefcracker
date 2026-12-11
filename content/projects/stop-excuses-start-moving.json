@@ -2,16 +2,20 @@
   "title": "Stop excuses, start moving",
   "pageTitle": "Stop excuses,\nstart moving",
   "order": 1,
+  "draft": false,
   "cover": "/uploads/stop-excuses-main.jpg",
-  "coverAlt": "Boy holding a basketball on stage",
+  "coverAlt": "Campaign \"Stop excuses. Start moving.\"",
   "story": "“High Five!” (Dod Pieci!) is an annual charity marathon. In 2025, it raised funds for children with neurological movement disorders who need rehabilitation to gain independence.\n\nIn a country where 61% of people are physically inactive, the campaign exposed a paradox: those who can move often choose not to, while hundreds of children fight every day for the chance.\n\nThe campaign mobilised the nation and raised a record-breaking €1,001,388.",
   "role": "CREATIVE\nDIRECTION",
-  "client": "DOD 5",
+  "client": "Latvian Public Service Media",
   "agency": "Magic",
   "awards": "Baltic Best - Bronze\nMi:t&Links - Silver, Bronze",
-  "videoUrl": "https://www.youtube.com/watch?v=ScMzIvxBSi4",
-  "videoPoster": "/uploads/stop-excuses-video-still.jpg",
+  "videoUrl": "https://www.youtube.com/watch?v=JYC6IRUwubU",
+  "videoPoster": "/uploads/Screenshot 2026-12-11 at 17.41.40.png",
   "gallery": [
-    { "image": "/uploads/stop-excuses-posters.jpg", "alt": "High Five campaign posters" }
+    {
+      "image": "/uploads/stop-excuses-posters.jpg",
+      "alt": "\"High Five\" campaign posters"
+    }
   ]
 }
