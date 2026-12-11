@@ -170,22 +170,6 @@ function SiteFooter({ id, project = false }: { id: string; project?: boolean }) 
             data-reveal-delay="180"
           />
         </div>
-        {!project && (
-          <>
-            <img
-              className="contact-star contact-star-1"
-              src={`${assets}/ea973.svg`}
-              alt=""
-              aria-hidden="true"
-            />
-            <img
-              className="contact-star contact-star-2"
-              src={`${assets}/ea973.svg`}
-              alt=""
-              aria-hidden="true"
-            />
-          </>
-        )}
       </section>
       <FooterMarquee />
     </>
