@@ -136,7 +136,11 @@
   --hero-shift-y: 0px;
   --hero-rotate-x: 0deg;
   --hero-rotate-y: 0deg;
-  --hero-follow-duration: 520ms;
+  --hero-follow-duration: 900ms;
+  --hero-light-x: 50%;
+  --hero-light-y: 40%;
+  --hero-light-opacity: 0;
+  --hero-scale: 1.025;
 
   position: relative;
   display: grid;
@@ -468,7 +472,23 @@ html:not(.fonts-ready) .hero-logo h1 > span {
   height: 100%;
   overflow: hidden;
   background: #555b37;
-  perspective: 1200px;
+  perspective: 900px;
+}
+
+/* Soft light reflection that follows the mouse, like light on glossy paper */
+.hero-image::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    circle at var(--hero-light-x) var(--hero-light-y),
+    rgb(255 248 225 / 0.16),
+    rgb(255 248 225 / 0) 45%
+  );
+  opacity: var(--hero-light-opacity);
+  transition: opacity 600ms ease;
+  mix-blend-mode: soft-light;
 }
 
 .hero-image picture {
@@ -483,7 +503,7 @@ html:not(.fonts-ready) .hero-logo h1 > span {
   object-fit: cover;
   object-position: center top;
   transform: translate3d(var(--hero-shift-x), var(--hero-shift-y), 0) rotateX(var(--hero-rotate-x))
-    rotateY(var(--hero-rotate-y)) scale(1.025);
+    rotateY(var(--hero-rotate-y)) scale(var(--hero-scale));
   transform-origin: 50% 55%;
   transition: transform var(--hero-follow-duration) cubic-bezier(0.22, 1, 0.36, 1);
   will-change: transform;

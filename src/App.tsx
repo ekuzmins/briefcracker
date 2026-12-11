@@ -34,15 +34,23 @@ function bendHeroImage(event: ReactPointerEvent<HTMLElement>) {
   }
 
   const hero = event.currentTarget;
-  const bounds = hero.getBoundingClientRect();
-  const x = (event.clientX - bounds.left) / bounds.width;
-  const y = (event.clientY - bounds.top) / bounds.height;
+  const image = hero.querySelector(".hero-image") ?? hero;
+  const bounds = image.getBoundingClientRect();
+  const clamp = (value: number) => Math.max(0, Math.min(1, value));
+  // 0..1 across the photo (the text side counts as the photo's left edge)
+  const x = clamp((event.clientX - bounds.left) / bounds.width);
+  const y = clamp((event.clientY - bounds.top) / bounds.height);
 
-  hero.style.setProperty("--hero-shift-x", `${(x - 0.5) * 14}px`);
-  hero.style.setProperty("--hero-shift-y", `${(y - 0.5) * 10}px`);
-  hero.style.setProperty("--hero-rotate-x", `${(0.5 - y) * 1.8}deg`);
-  hero.style.setProperty("--hero-rotate-y", `${(x - 0.5) * 2.2}deg`);
-  hero.style.setProperty("--hero-follow-duration", "160ms");
+  hero.style.setProperty("--hero-shift-x", `${(x - 0.5) * 20}px`);
+  hero.style.setProperty("--hero-shift-y", `${(y - 0.5) * 14}px`);
+  hero.style.setProperty("--hero-rotate-x", `${(0.5 - y) * 10}deg`);
+  hero.style.setProperty("--hero-rotate-y", `${(x - 0.5) * 15}deg`);
+  hero.style.setProperty("--hero-light-x", `${x * 100}%`);
+  hero.style.setProperty("--hero-light-y", `${y * 100}%`);
+  hero.style.setProperty("--hero-light-opacity", "1");
+  // zoom in a little while tilting so the photo's edges never show
+  hero.style.setProperty("--hero-scale", "1.1");
+  hero.style.setProperty("--hero-follow-duration", "420ms");
 }
 
 function resetHeroImage(event: ReactPointerEvent<HTMLElement>) {
@@ -51,7 +59,9 @@ function resetHeroImage(event: ReactPointerEvent<HTMLElement>) {
   hero.style.setProperty("--hero-shift-y", "0px");
   hero.style.setProperty("--hero-rotate-x", "0deg");
   hero.style.setProperty("--hero-rotate-y", "0deg");
-  hero.style.setProperty("--hero-follow-duration", "520ms");
+  hero.style.setProperty("--hero-light-opacity", "0");
+  hero.style.setProperty("--hero-scale", "1.025");
+  hero.style.setProperty("--hero-follow-duration", "900ms");
 }
 
 function Star({ className, muted = false }: { className: string; muted?: boolean }) {
