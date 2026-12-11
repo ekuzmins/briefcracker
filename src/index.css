@@ -1654,23 +1654,31 @@ html:not(.fonts-ready) .hero-logo h1 > span {
   main:not(.project-page) .site-header {
     position: relative;
     height: 76px;
-    padding: 28px 24px 0;
-    font-size: 12px;
+    padding: 29px 24px 0;
+    font-size: 13px;
     line-height: 18px;
   }
 
   main:not(.project-page) .site-header nav {
     display: flex;
-    gap: 28px;
+    gap: 16px;
   }
 
   main:not(.project-page) .site-header nav a:first-child {
     display: block;
   }
 
+  /* Logo sits in the top 194px; text and arrow follow in normal flow so
+     longer copy pushes the arrow down instead of overlapping it. */
   main:not(.project-page) .hero-copy {
     position: relative;
-    height: 360px;
+    height: auto;
+    min-height: 400px;
+    padding: 194px 0 23px;
+  }
+
+  main:not(.project-page) .hire-line {
+    left: 80px;
   }
 
   main:not(.project-page) .hero-logo {
@@ -1699,21 +1707,26 @@ html:not(.fonts-ready) .hero-logo h1 > span {
   }
 
   main:not(.project-page) .hero-description {
-    top: 185px;
-    left: 24px;
-    width: calc(100% - 48px);
+    position: relative;
+    top: auto;
+    left: auto;
+    width: calc(100% - 82px);
     max-width: none;
+    margin: 0 0 0 24px;
     font-size: 18px;
     line-height: 26px;
   }
 
   main:not(.project-page) .down-arrow {
-    top: 310px;
+    position: relative;
+    top: auto;
     right: auto;
     bottom: auto;
-    left: calc(50% - 14px);
+    left: auto;
+    display: block;
     width: 28px;
     height: 34.844px;
+    margin: 44px auto 0;
   }
 
   main:not(.project-page) .down-arrow img {
@@ -1725,12 +1738,13 @@ html:not(.fonts-ready) .hero-logo h1 > span {
     top: auto;
     left: auto;
     width: 100%;
-    height: 433.333px;
+    height: 400px;
   }
 
   main:not(.project-page) .hero-image img {
     width: 100%;
-    height: 100%;
+    height: 433.333px;
+    margin-top: -33px;
     object-fit: cover;
     object-position: center top;
   }
@@ -1757,11 +1771,13 @@ html:not(.fonts-ready) .hero-logo h1 > span {
   }
 
   main:not(.project-page) .about-first {
-    font-size: 20px;
-    line-height: 28px;
+    font-size: 18px;
+    line-height: 26px;
+    letter-spacing: 0.02em;
   }
 
   main:not(.project-page) .about-second {
+    order: -1;
     font-size: 26px;
     line-height: 34px;
   }
@@ -1797,9 +1813,13 @@ html:not(.fonts-ready) .hero-logo h1 > span {
 
   main:not(.project-page) .works-intro {
     position: static;
-    margin-top: 8px;
-    font-size: 12px;
-    line-height: 17px;
+    max-width: 284px;
+    margin-top: 12px;
+    font-family: "DM Sans:Regular", sans-serif;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 24px;
+    letter-spacing: 0.02em;
   }
 
   main:not(.project-page) .project-grid {
@@ -1821,7 +1841,7 @@ html:not(.fonts-ready) .hero-logo h1 > span {
 
   .site-footer {
     position: relative;
-    height: 585px;
+    height: 537px;
     min-height: 0;
     padding: 0;
     overflow: hidden;
@@ -1845,11 +1865,11 @@ html:not(.fonts-ready) .hero-logo h1 > span {
 
   .site-footer .contact-lockup {
     position: absolute;
-    top: 124px;
+    top: 108px;
     left: 24px;
-    width: 342px;
+    width: 254px;
     max-width: none;
-    height: 98.15px;
+    height: 81px;
     overflow: visible;
   }
 
@@ -1858,25 +1878,27 @@ html:not(.fonts-ready) .hero-logo h1 > span {
   }
 
   .site-footer .contact-lockup p {
-    top: -0.11px;
-    left: 54.63px;
-    font-size: 24.074px;
+    top: 0;
+    left: 43px;
+    font-size: 18px;
     line-height: 29.63px;
+    letter-spacing: 0.02em;
   }
 
   .site-footer .contact-lockup img {
     top: 11px;
     left: 0;
-    width: 332.407px;
+    width: 254px;
     max-width: none;
-    height: 87.037px;
+    height: auto;
+    aspect-ratio: 359 / 94;
     content: url("/assets/ed53f.svg");
   }
 
   .site-footer .contact-photo,
   .project-footer .project-footer-row .contact-photo {
     position: absolute;
-    top: 252px;
+    top: 229px;
     left: 24px;
     grid-column: auto;
     grid-row: auto;
@@ -1886,14 +1908,14 @@ html:not(.fonts-ready) .hero-logo h1 > span {
 
   .site-footer .contact-links {
     position: absolute;
-    top: 394px;
+    top: 373px;
     left: 24px;
     display: flex;
-    gap: 19px;
+    gap: 8px;
   }
 
   .site-footer .contact-links a {
-    font-size: 20px;
+    font-size: 18px;
     line-height: 30px;
   }
 
