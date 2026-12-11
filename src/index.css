@@ -137,7 +137,8 @@
   --hero-rotate-x: 0deg;
   --hero-rotate-y: 0deg;
   --hero-follow-duration: 900ms;
-  --hero-scale: 1.025;
+  /* always slightly zoomed so the edges never show while tilting */
+  --hero-scale: 1.08;
 
   position: relative;
   display: grid;
