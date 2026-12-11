@@ -174,7 +174,7 @@ function LandingPage({
           </a>
           <nav aria-label="Main navigation">
             <a href="#works" onClick={(event) => scrollToSection(event, "works")}>
-              WORKS
+              WORK
             </a>
             <a href="#contacts" onClick={(event) => scrollToSection(event, "contacts")}>
               CONTACTS
@@ -252,14 +252,14 @@ function LandingPage({
             experience in cracking advertising briefs – will be at your service.
           </p>
           <p className="about-second" data-reveal="text" data-reveal-delay="100">
-            Let the Briefcracker help you not to go nuts in 2027. Your sanity should be a priority.
+            Let the Briefcracker help you not to go nuts in 2027. May your next year be more of a dream than a nightmare!
           </p>
         </div>
       </section>
 
       <section className="works" id="works">
         <p className="section-label" data-reveal="text">
-          WORKS
+          WORK
         </p>
         <p className="works-intro" data-reveal="text" data-reveal-delay="80">
           Take a look at some nuts I cracked
@@ -417,7 +417,7 @@ function ProjectPage({
                 onBack();
               }}
             >
-              WORKS
+              WORK
             </a>
             <a
               href="#project-contacts"
