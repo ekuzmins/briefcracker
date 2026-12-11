@@ -34,30 +34,6 @@ function scrollToSection(event: { preventDefault: () => void }, id: string) {
   });
 }
 
-function bendProjectCard(event: ReactPointerEvent<HTMLElement>) {
-  if (!window.matchMedia("(hover: hover)").matches) return;
-
-  const card = event.currentTarget;
-  const bounds = card.getBoundingClientRect();
-  const x = (event.clientX - bounds.left) / bounds.width;
-  const y = (event.clientY - bounds.top) / bounds.height;
-
-  card.style.setProperty("--card-rotate-x", `${(0.5 - y) * 7}deg`);
-  card.style.setProperty("--card-rotate-y", `${(x - 0.5) * 9}deg`);
-  card.style.setProperty("--image-shift-x", `${(0.5 - x) * 10}px`);
-  card.style.setProperty("--image-shift-y", `${(0.5 - y) * 8}px`);
-  card.style.setProperty("--pointer-x", `${x * 100}%`);
-  card.style.setProperty("--pointer-y", `${y * 100}%`);
-}
-
-function resetProjectCard(event: ReactPointerEvent<HTMLElement>) {
-  const card = event.currentTarget;
-  card.style.setProperty("--card-rotate-x", "0deg");
-  card.style.setProperty("--card-rotate-y", "0deg");
-  card.style.setProperty("--image-shift-x", "0px");
-  card.style.setProperty("--image-shift-y", "0px");
-}
-
 function bendHeroImage(event: ReactPointerEvent<HTMLElement>) {
   if (!window.matchMedia("(hover: hover) and (pointer: fine) and (min-width: 621px)").matches) {
     return;
@@ -304,8 +280,6 @@ function LandingPage({ openProject, goHome }: { openProject: () => void; goHome:
               key={`${title}-${index}`}
               data-reveal="card"
               data-reveal-delay={String((index % 2) * 100)}
-              onPointerMove={bendProjectCard}
-              onPointerLeave={resetProjectCard}
             >
               <a
                 href="/project"

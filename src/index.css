@@ -603,21 +603,10 @@ html:not(.fonts-ready) .hero-logo h1 > span {
 
 .project {
   min-width: 0;
-  perspective: 1100px;
-  --card-rotate-x: 0deg;
-  --card-rotate-y: 0deg;
-  --image-shift-x: 0px;
-  --image-shift-y: 0px;
-  --pointer-x: 50%;
-  --pointer-y: 50%;
 }
 
 .project > a {
   display: block;
-  transform: rotateX(var(--card-rotate-x)) rotateY(var(--card-rotate-y));
-  transform-style: preserve-3d;
-  transition: transform 480ms cubic-bezier(0.22, 1, 0.36, 1);
-  will-change: transform;
 }
 
 .project-image {
@@ -625,30 +614,16 @@ html:not(.fonts-ready) .hero-logo h1 > span {
   aspect-ratio: 520 / 350;
   overflow: hidden;
   background: #050504;
-  transform: translateZ(0);
-  transform-style: preserve-3d;
 }
 
-.project-image::after {
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(
-    circle at var(--pointer-x) var(--pointer-y),
-    rgb(232 209 167 / 16%),
-    transparent 42%
-  );
-  content: "";
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 280ms ease;
-}
-
+/* Same hover as the project video: slow zoom + slightly darker */
 .project-image img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
-  will-change: transform;
+  transition:
+    transform 700ms cubic-bezier(0.16, 1, 0.3, 1),
+    filter 500ms ease;
 }
 
 .project h2 {
@@ -661,30 +636,18 @@ html:not(.fonts-ready) .hero-logo h1 > span {
   font-weight: 400;
   letter-spacing: 0.02em;
   line-height: normal;
-  transform: translateZ(18px);
-  transition: transform 480ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition: opacity 160ms ease;
 }
 
-@media (hover: hover) {
-  .project > a:hover,
-  .project > a:focus-visible {
-    transform: rotateX(var(--card-rotate-x)) rotateY(var(--card-rotate-y)) translateY(-8px);
-  }
+.project > a:hover .project-image img,
+.project > a:focus-visible .project-image img {
+  filter: brightness(0.78);
+  transform: scale(1.025);
+}
 
-  .project > a:hover .project-image img,
-  .project > a:focus-visible .project-image img {
-    transform: scale(1.065) translate3d(var(--image-shift-x), var(--image-shift-y), 20px);
-  }
-
-  .project > a:hover .project-image::after,
-  .project > a:focus-visible .project-image::after {
-    opacity: 1;
-  }
-
-  .project > a:hover h2,
-  .project > a:focus-visible h2 {
-    transform: translate3d(0, 2px, 28px);
-  }
+.project > a:hover h2,
+.project > a:focus-visible h2 {
+  opacity: 0.6;
 }
 
 .work-star {
@@ -2165,18 +2128,9 @@ html:not(.fonts-ready) .hero-logo h1 > span {
     transition: none;
   }
 
-  .project-image img {
-    transition: none;
-  }
-
-  .project > a,
+  .project-image img,
   .project h2 {
-    transform: none;
     transition: none;
-  }
-
-  .project-image::after {
-    display: none;
   }
 
   .logo-star,
