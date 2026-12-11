@@ -26,6 +26,14 @@ const projects = [
 
 const prefersReducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+function scrollToSection(event: { preventDefault: () => void }, id: string) {
+  event.preventDefault();
+  document.getElementById(id)?.scrollIntoView({
+    behavior: prefersReducedMotion() ? "auto" : "smooth",
+    block: "start",
+  });
+}
+
 function bendProjectCard(event: ReactPointerEvent<HTMLElement>) {
   if (!window.matchMedia("(hover: hover)").matches) return;
 
@@ -205,8 +213,18 @@ function LandingPage({ openProject, goHome }: { openProject: () => void; goHome:
             KLINTA VERBELE
           </a>
           <nav aria-label="Main navigation">
-            <a href="#works">WORKS</a>
-            <a href="#contacts">CONTACTS</a>
+            <a
+              href="/project"
+              onClick={(event) => {
+                event.preventDefault();
+                openProject();
+              }}
+            >
+              WORKS
+            </a>
+            <a href="#contacts" onClick={(event) => scrollToSection(event, "contacts")}>
+              CONTACTS
+            </a>
           </nav>
         </header>
 
@@ -439,15 +457,20 @@ function ProjectPage({ onBack, onHome }: { onBack: () => void; onHome: () => voi
           </a>
           <nav aria-label="Project navigation">
             <a
-              href="/#works"
+              href="/project"
               onClick={(event) => {
                 event.preventDefault();
-                onBack();
+                window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? "auto" : "smooth" });
               }}
             >
               WORKS
             </a>
-            <a href="#project-contacts">CONTACTS</a>
+            <a
+              href="#project-contacts"
+              onClick={(event) => scrollToSection(event, "project-contacts")}
+            >
+              CONTACTS
+            </a>
           </nav>
         </header>
 
@@ -592,10 +615,13 @@ export default function App() {
   const [projectOpen, setProjectOpen] = useState(() => window.location.pathname === "/project");
   const [pageVisible, setPageVisible] = useState(true);
   const transitionTimer = useRef<number | undefined>(undefined);
+  const projectOpenRef = useRef(projectOpen);
+  projectOpenRef.current = projectOpen;
 
   useEffect(() => {
     const syncRoute = () => {
       const targetProjectOpen = window.location.pathname === "/project";
+      if (targetProjectOpen === projectOpenRef.current) return;
       const delay = prefersReducedMotion() ? 0 : 280;
 
       setPageVisible(false);
