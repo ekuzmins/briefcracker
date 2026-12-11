@@ -2259,3 +2259,69 @@ html:not(.fonts-ready) .hero-logo h1 > span {
     transition: none;
   }
 }
+
+/* ---------- About nutcracker: jaw chomps the paper after rising ---------- */
+
+@keyframes about-chomp {
+  0.00% {
+    translate: 0 0.000%;
+    animation-timing-function: cubic-bezier(0.22,1,0.36,1);
+  }
+  8.33% {
+    translate: 0 -1.389%;
+    animation-timing-function: linear;
+  }
+  11.11% {
+    translate: 0 -1.389%;
+    animation-timing-function: ease-in-out;
+  }
+  27.78% {
+    translate: 0 0.000%;
+    animation-timing-function: linear;
+  }
+  33.33% {
+    translate: 0 0.000%;
+    animation-timing-function: cubic-bezier(0.22,1,0.36,1);
+  }
+  41.67% {
+    translate: 0 -1.389%;
+    animation-timing-function: linear;
+  }
+  44.44% {
+    translate: 0 -1.389%;
+    animation-timing-function: ease-in-out;
+  }
+  61.11% {
+    translate: 0 0.000%;
+    animation-timing-function: linear;
+  }
+  66.67% {
+    translate: 0 0.000%;
+    animation-timing-function: cubic-bezier(0.22,1,0.36,1);
+  }
+  75.00% {
+    translate: 0 -1.042%;
+    animation-timing-function: linear;
+  }
+  77.78% {
+    translate: 0 -1.042%;
+    animation-timing-function: ease-in-out;
+  }
+  94.44% {
+    translate: 0 0.000%;
+    animation-timing-function: linear;
+  }
+  100% {
+    translate: 0 0;
+  }
+}
+
+.about-character[data-reveal="peek"].is-visible .about-jaw {
+  animation: about-chomp 1200ms 1250ms both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-character[data-reveal="peek"].is-visible .about-jaw {
+    animation: none;
+  }
+}

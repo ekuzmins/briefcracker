@@ -247,7 +247,10 @@ function LandingPage({
 
       <section className="about" id="about">
         <div className="about-character" data-reveal="peek">
-          <img src={`${assets}/b543e.png`} alt="Nutcracker close-up" />
+          {/* Three stacked layers of the same picture: body, moving jaw, paper in front */}
+          <img src={`${assets}/about-nutcracker.webp`} alt="Nutcracker close-up" />
+          <img className="about-jaw" src={`${assets}/about-jaw.webp`} alt="" />
+          <img src={`${assets}/about-front.webp`} alt="" />
         </div>
         <div className="about-copy">
           <p className="about-first" data-reveal="text">
