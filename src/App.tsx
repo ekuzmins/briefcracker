@@ -366,80 +366,9 @@ function ProjectFooter() {
   return <SiteFooter id="project-contacts" project />;
 }
 
-type VideoState = "closed" | "open" | "closing";
-
-const VIDEO_CLOSE_MS = 300;
-
 function ProjectPage({ onBack, onHome }: { onBack: () => void; onHome: () => void }) {
-  const [videoState, setVideoState] = useState<VideoState>("closed");
+  const [videoPlaying, setVideoPlaying] = useState(false);
   const [videoLoaded, setVideoLoaded] = useState(false);
-  const triggerRef = useRef<HTMLButtonElement>(null);
-  const closeRef = useRef<HTMLButtonElement>(null);
-  const iframeRef = useRef<HTMLIFrameElement>(null);
-  const closeTimer = useRef<number | undefined>(undefined);
-
-  function openVideo() {
-    window.clearTimeout(closeTimer.current);
-    setVideoLoaded(false);
-    setVideoState("open");
-  }
-
-  function closeVideo() {
-    if (videoState !== "open") return;
-    setVideoState("closing");
-    closeTimer.current = window.setTimeout(
-      () => {
-        setVideoState("closed");
-        triggerRef.current?.focus({ preventScroll: true });
-      },
-      prefersReducedMotion() ? 0 : VIDEO_CLOSE_MS,
-    );
-  }
-
-  useEffect(() => () => window.clearTimeout(closeTimer.current), []);
-
-  useEffect(() => {
-    if (videoState === "closed") return;
-
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-
-    return () => {
-      document.body.style.overflow = previousOverflow;
-    };
-  }, [videoState === "closed"]);
-
-  useEffect(() => {
-    if (videoState !== "open") return;
-
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        closeVideo();
-        return;
-      }
-      if (event.key !== "Tab") return;
-
-      const focusable = [closeRef.current, iframeRef.current].filter(
-        (element): element is HTMLButtonElement | HTMLIFrameElement => Boolean(element),
-      );
-      if (focusable.length === 0) return;
-
-      const first = focusable[0];
-      const last = focusable[focusable.length - 1];
-      const active = document.activeElement;
-
-      if (event.shiftKey && (active === first || !focusable.includes(active as never))) {
-        event.preventDefault();
-        last.focus();
-      } else if (!event.shiftKey && (active === last || !focusable.includes(active as never))) {
-        event.preventDefault();
-        first.focus();
-      }
-    };
-
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  });
 
   return (
     <main className="project-page">
@@ -526,19 +455,30 @@ function ProjectPage({ onBack, onHome }: { onBack: () => void; onHome: () => voi
 
       <section className="project-media">
         <div className="featured-media" data-reveal="media">
-          <button
-            ref={triggerRef}
-            className="video-trigger"
-            type="button"
-            aria-label="Play the High Five campaign video"
-            onClick={openVideo}
-          >
-            <img
-              className="video-poster"
-              src={`${assets}/e4321.png`}
-              alt="High Five campaign film still"
-            />
-            <span className="play-group">
+          {videoPlaying ? (
+            <div className={`video-inline ${videoLoaded ? "is-loaded" : ""}`}>
+              <img className="video-inline-poster" src={`${assets}/e4321.png`} alt="" />
+              <iframe
+                src="https://www.youtube-nocookie.com/embed/ScMzIvxBSi4?autoplay=1&rel=0&playsinline=1"
+                title="High Five campaign video"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerPolicy="strict-origin-when-cross-origin"
+                allowFullScreen
+                onLoad={() => setVideoLoaded(true)}
+              />
+            </div>
+          ) : (
+            <button
+              className="video-trigger"
+              type="button"
+              aria-label="Play the High Five campaign video"
+              onClick={() => setVideoPlaying(true)}
+            >
+              <img
+                className="video-poster"
+                src={`${assets}/e4321.png`}
+                alt="High Five campaign film still"
+              />
               <img
                 className="play-icon"
                 src={`${assets}/6f718.svg`}
@@ -546,9 +486,8 @@ function ProjectPage({ onBack, onHome }: { onBack: () => void; onHome: () => voi
                 height="107"
                 alt=""
               />
-              <span className="play-label">Watch the film</span>
-            </span>
-          </button>
+            </button>
+          )}
         </div>
         <img
           className="campaign-posters"
@@ -561,52 +500,6 @@ function ProjectPage({ onBack, onHome }: { onBack: () => void; onHome: () => voi
 
       <ProjectFooter />
 
-      {videoState !== "closed" && (
-        <div
-          className={`video-modal ${videoState === "closing" ? "is-closing" : ""}`}
-          onMouseDown={(event) => {
-            if (event.target === event.currentTarget) closeVideo();
-          }}
-        >
-          <div
-            className="video-dialog"
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="project-video-title"
-          >
-            <h2 className="sr-only" id="project-video-title">
-              High Five campaign video
-            </h2>
-            <button
-              ref={closeRef}
-              className="video-close"
-              type="button"
-              aria-label="Close video"
-              autoFocus
-              onClick={closeVideo}
-            >
-              <svg viewBox="7 7 34 34" width="34" height="34" aria-hidden="true">
-                <path
-                  d="M12.0607 36.9884C12.0462 36.9901 12.0372 36.973 12.0468 36.9619C12.4288 36.5215 12.8065 36.0547 13.181 35.6059L15.9483 32.2607C16.8214 31.2061 17.6838 30.1411 18.5353 29.066C18.8946 28.608 19.2651 28.1354 19.6034 27.6588C20.2503 26.7475 20.9495 25.7288 21.1547 24.5752C21.4558 22.8826 20.3638 21.3291 19.4537 20.0849C18.8334 19.2505 18.1942 18.433 17.5365 17.6333C16.2218 16.0142 14.8979 14.4039 13.5649 12.8025L12.5145 11.5392C12.4 11.4015 12.451 11.3538 12.5766 11.4814C12.6012 11.5064 12.622 11.5275 12.6373 11.5428L13.7034 12.5972C15.03 13.9026 16.3634 15.1999 17.7035 16.4889C18.3967 17.1573 19.097 17.8168 19.8044 18.4673C20.6525 19.2391 21.6565 20.126 22.6716 20.6166C23.332 20.9357 24.1228 21.0163 24.8208 20.8066C25.4016 20.6321 25.9482 20.3081 26.4473 19.9401C27.1885 19.3938 27.8925 18.7595 28.5742 18.1278C29.2825 17.4714 29.9835 16.806 30.6774 16.1317C32.396 14.4753 34.1027 12.8043 35.7971 11.1187C35.8669 11.0487 35.8842 11.0737 35.8227 11.151C35.6615 11.3538 35.4515 11.595 35.3085 11.7678L33.9687 13.379C32.4844 15.169 31.0025 16.9603 29.552 18.7832C29.0024 19.4739 28.5039 20.1544 28.0028 20.8726C26.6873 22.7585 26.3202 24.3963 27.619 26.4768C28.4097 27.7433 29.2687 28.8193 30.2013 29.9791C31.3467 31.3941 32.4996 32.8017 33.6601 34.2018C34.1898 34.8451 34.7229 35.4849 35.2593 36.1213C35.4106 36.3027 35.8066 36.8085 35.9666 36.9666C35.9737 36.9736 35.9729 36.9854 35.9648 36.9913C35.9581 36.9962 35.9487 36.9951 35.9432 36.9887C35.8444 36.8747 35.652 36.6937 35.5451 36.5878L34.7873 35.8364C33.9651 35.0163 33.1371 34.2031 32.3034 33.397C31.0273 32.164 29.7585 30.9166 28.4591 29.7138C27.7057 29.0167 26.9545 28.3595 26.1246 27.779C24.8634 26.8965 23.554 26.7412 22.2286 27.5664C21.348 28.1048 20.606 28.7611 19.832 29.4633C18.9777 30.2427 18.1363 31.0386 17.3082 31.8508C15.5492 33.5461 13.8031 35.2571 12.0702 36.9838C12.0677 36.9864 12.0643 36.988 12.0607 36.9884Z"
-                  fill="currentColor"
-                />
-              </svg>
-            </button>
-            <div className={`video-frame ${videoLoaded ? "is-loaded" : ""}`}>
-              <img className="video-frame-poster" src={`${assets}/e4321.png`} alt="" />
-              <iframe
-                ref={iframeRef}
-                src="https://www.youtube-nocookie.com/embed/ScMzIvxBSi4?autoplay=1&rel=0&playsinline=1"
-                title="High Five campaign video"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                referrerPolicy="strict-origin-when-cross-origin"
-                allowFullScreen
-                onLoad={() => setVideoLoaded(true)}
-              />
-            </div>
-          </div>
-        </div>
-      )}
     </main>
   );
 }

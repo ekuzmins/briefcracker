@@ -1017,7 +1017,7 @@ html:not(.fonts-ready) .hero-logo h1 > span {
   object-fit: cover;
 }
 
-/* ---------- Video thumbnail ---------- */
+/* ---------- Video: plays inside the page ---------- */
 
 .video-trigger {
   position: absolute;
@@ -1041,31 +1041,14 @@ html:not(.fonts-ready) .hero-logo h1 > span {
     filter 500ms ease;
 }
 
-.play-group {
+.featured-media .play-icon {
   position: absolute;
   top: 50%;
   left: 50%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 14px;
-  transform: translate(-50%, -50%);
-}
-
-.featured-media .play-icon {
   width: 107px;
   height: 107px;
+  transform: translate(-50%, -50%);
   transition: transform 500ms var(--spring);
-}
-
-.play-label {
-  font-family: "DM Sans:Regular", sans-serif;
-  font-size: 16px;
-  font-variation-settings: "opsz" 14;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--cream);
-  text-shadow: 0 1px 12px rgb(0 0 0 / 45%);
 }
 
 .video-trigger:hover .video-poster,
@@ -1076,7 +1059,7 @@ html:not(.fonts-ready) .hero-logo h1 > span {
 
 .video-trigger:hover .play-icon,
 .video-trigger:focus-visible .play-icon {
-  transform: scale(1.08);
+  transform: translate(-50%, -50%) scale(1.08);
 }
 
 .video-trigger:focus-visible {
@@ -1084,55 +1067,24 @@ html:not(.fonts-ready) .hero-logo h1 > span {
   outline-offset: -3px;
 }
 
-/* ---------- Video popup: spring pop ---------- */
-
-.video-modal {
-  position: fixed;
-  z-index: 100;
+.video-inline {
+  position: absolute;
   inset: 0;
-  display: grid;
-  place-items: center;
-  background: rgb(26 21 16 / 82%);
-  animation: video-backdrop-in 320ms ease-out both;
-}
-
-.video-dialog {
-  position: relative;
-  width: min(1100px, calc(100vw - 64px), calc((100dvh - 133px) * 16 / 9));
-  aspect-ratio: 16 / 9;
-  border: 2px solid var(--cream);
-  background: var(--ink);
-  transform-origin: center;
-  animation: video-dialog-spring 640ms cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-.video-modal.is-closing {
-  animation: video-backdrop-out 300ms ease-in both;
-}
-
-.video-modal.is-closing .video-dialog {
-  animation: video-dialog-out 300ms cubic-bezier(0.4, 0, 1, 1) both;
-}
-
-.video-frame {
-  position: relative;
-  width: 100%;
-  height: 100%;
   overflow: hidden;
   background: #000;
 }
 
-.video-frame-poster {
+.video-inline-poster {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  filter: brightness(0.7);
+  filter: brightness(0.6);
   transition: opacity 500ms ease;
 }
 
-.video-frame iframe {
+.video-inline iframe {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -1142,104 +1094,12 @@ html:not(.fonts-ready) .hero-logo h1 > span {
   transition: opacity 500ms ease;
 }
 
-.video-frame.is-loaded iframe {
+.video-inline.is-loaded iframe {
   opacity: 1;
 }
 
-.video-frame.is-loaded .video-frame-poster {
+.video-inline.is-loaded .video-inline-poster {
   opacity: 0;
-}
-
-.video-close {
-  position: absolute;
-  right: 0;
-  bottom: calc(100% + 16px);
-  display: grid;
-  width: 44px;
-  height: 44px;
-  padding: 0;
-  place-items: center;
-  border: 1.5px solid var(--cream);
-  border-radius: 50%;
-  color: var(--cream);
-  background: transparent;
-  cursor: pointer;
-  animation: video-close-in 420ms var(--spring) 300ms both;
-  transition:
-    transform 320ms var(--spring),
-    background-color 200ms ease,
-    color 200ms ease;
-}
-
-.video-close svg {
-  display: block;
-  width: 30px;
-  height: 30px;
-}
-
-.video-close:hover,
-.video-close:focus-visible {
-  outline: none;
-  color: var(--red);
-  background: var(--cream);
-  transform: rotate(90deg) scale(1.12);
-}
-
-@keyframes video-backdrop-in {
-  from {
-    opacity: 0;
-  }
-}
-
-@keyframes video-backdrop-out {
-  to {
-    opacity: 0;
-  }
-}
-
-@keyframes video-dialog-spring {
-  0% {
-    opacity: 0;
-    transform: scale(0.82);
-  }
-
-  60% {
-    opacity: 1;
-    transform: scale(1.035);
-  }
-
-  82% {
-    transform: scale(0.995);
-  }
-
-  100% {
-    opacity: 1;
-    transform: scale(1);
-  }
-}
-
-@keyframes video-dialog-out {
-  from {
-    opacity: 1;
-    transform: none;
-  }
-
-  to {
-    opacity: 0;
-    transform: translateY(12px) scale(0.96);
-  }
-}
-
-@keyframes video-close-in {
-  from {
-    opacity: 0;
-    transform: rotate(-90deg) scale(0.5);
-  }
-
-  to {
-    opacity: 1;
-    transform: none;
-  }
 }
 
 .campaign-posters {
@@ -1690,14 +1550,6 @@ html:not(.fonts-ready) .hero-logo h1 > span {
   .featured-media .play-icon {
     width: 58px;
     height: 58px;
-  }
-
-  .play-group {
-    gap: 8px;
-  }
-
-  .play-label {
-    font-size: 12px;
   }
 
   .project-footer {
@@ -2211,10 +2063,6 @@ html:not(.fonts-ready) .hero-logo h1 > span {
     height: 7.431vw;
   }
 
-  .play-label {
-    font-size: max(12px, min(1.111vw, 16px));
-  }
-
   .campaign-posters {
     margin-top: 7.639vw;
   }
@@ -2294,22 +2142,6 @@ html:not(.fonts-ready) .hero-logo h1 > span {
   }
 }
 
-@media (max-width: 620px) {
-  .video-modal {
-    padding: 64px 16px 24px;
-  }
-
-  .video-close {
-    bottom: calc(100% + 10px);
-    width: 38px;
-    height: 38px;
-  }
-
-  .video-close svg {
-    width: 26px;
-    height: 26px;
-  }
-}
 
 @media (prefers-reduced-motion: reduce) {
   html {
@@ -2341,32 +2173,11 @@ html:not(.fonts-ready) .hero-logo h1 > span {
     animation: none;
   }
 
-  .video-modal,
-  .video-modal.is-closing {
-    animation: video-backdrop-in 150ms ease-out both;
-  }
-
-  .video-modal.is-closing {
-    animation-name: video-backdrop-out;
-  }
-
-  .video-dialog,
-  .video-modal.is-closing .video-dialog,
-  .video-close {
-    animation: none;
-  }
-
   .video-poster,
   .featured-media .play-icon,
-  .video-close,
-  .video-frame iframe,
-  .video-frame-poster {
+  .video-inline iframe,
+  .video-inline-poster {
     transition: none;
-  }
-
-  .video-close:hover,
-  .video-close:focus-visible {
-    transform: none;
   }
 
   .project-image img {
