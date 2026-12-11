@@ -1,0 +1,118 @@
+# Admin panel settings (Sveltia CMS). Every save becomes a commit on GitHub,
+# and Netlify republishes the site about a minute later.
+backend:
+  name: github
+  repo: ekuzmins/briefcracker
+  branch: main
+
+site_url: https://briefcracker.netlify.app
+display_url: https://briefcracker.netlify.app
+
+# Uploaded images are stored in the repository and served from /uploads
+media_folder: public/uploads
+public_folder: /uploads
+
+collections:
+  - name: projects
+    label: Projects
+    label_singular: Project
+    description: Projects shown in the Works section. Each one gets its own page.
+    folder: content/projects
+    extension: json
+    format: json
+    create: true
+    delete: true
+    slug: "{{title}}"
+    identifier_field: title
+    summary: "{{order}}. {{title}}"
+    sortable_fields: [order, title]
+    fields:
+      - name: title
+        label: Title
+        widget: string
+        hint: Shown under the card in the Works section.
+
+      - name: pageTitle
+        label: Title on the project page
+        widget: text
+        required: false
+        hint: Optional. Use Enter for a line break, e.g. "Stop excuses," + Enter + "start moving". Leave empty to use the title.
+
+      - name: order
+        label: Order
+        widget: number
+        value_type: int
+        default: 99
+        hint: Lower numbers are shown first in the Works section.
+
+      - name: draft
+        label: Hide from the website
+        widget: boolean
+        default: false
+        required: false
+        hint: Turn on to keep this project hidden while you work on it.
+
+      - name: cover
+        label: Main image
+        widget: image
+        hint: Used on the Works card and at the top of the project page. Landscape images work best on the card.
+
+      - name: coverAlt
+        label: Main image description
+        widget: string
+        required: false
+        hint: A short description of the image for screen readers, e.g. "Boy holding a basketball on stage".
+
+      - name: story
+        label: Story
+        widget: text
+        required: false
+        hint: Leave an empty line between paragraphs.
+
+      - name: role
+        label: My role
+        widget: text
+        required: false
+        hint: e.g. CREATIVE (Enter) DIRECTION. Empty fields are not shown.
+
+      - name: client
+        label: Client
+        widget: string
+        required: false
+
+      - name: agency
+        label: Agency
+        widget: string
+        required: false
+
+      - name: awards
+        label: Awards
+        widget: text
+        required: false
+        hint: One award per line.
+
+      - name: videoUrl
+        label: YouTube video link
+        widget: string
+        required: false
+        hint: Paste any YouTube link. Leave empty if the project has no video.
+
+      - name: videoPoster
+        label: Video preview image
+        widget: image
+        required: false
+        hint: Shown with the play button before the video starts. If empty, the main image is used.
+
+      - name: gallery
+        label: Images below the video
+        label_singular: Image
+        widget: list
+        required: false
+        fields:
+          - name: image
+            label: Image
+            widget: image
+          - name: alt
+            label: Image description
+            widget: string
+            required: false

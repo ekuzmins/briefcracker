@@ -1,0 +1,57 @@
+// Projects are stored as JSON files in /content/projects (edited through the
+// admin panel at /admin). Each file becomes one project; the file name is its
+// URL slug, e.g. content/projects/energy-vampires.json -> /projects/energy-vampires
+
+export type GalleryItem = { image: string; alt?: string };
+
+export type Project = {
+  slug: string;
+  title: string;
+  pageTitle?: string;
+  order?: number;
+  draft?: boolean;
+  cover: string;
+  coverAlt?: string;
+  story?: string;
+  role?: string;
+  client?: string;
+  agency?: string;
+  awards?: string;
+  videoUrl?: string;
+  videoPoster?: string;
+  gallery?: GalleryItem[];
+};
+
+const files = import.meta.glob<Omit<Project, "slug">>("/content/projects/*.json", {
+  eager: true,
+  import: "default",
+});
+
+export const projects: Project[] = Object.entries(files)
+  .map(([path, data]) => ({
+    ...data,
+    slug: path.split("/").pop()!.replace(/\.json$/, ""),
+  }))
+  .filter((project) => !project.draft)
+  .sort((a, b) => (a.order ?? 999) - (b.order ?? 999) || a.title.localeCompare(b.title));
+
+export function findProject(slug: string | undefined) {
+  return projects.find((project) => project.slug === slug);
+}
+
+/** Accepts any normal YouTube link (watch, youtu.be, shorts, embed) or a bare ID. */
+export function youtubeId(url: string | undefined): string | null {
+  if (!url) return null;
+  const trimmed = url.trim();
+  if (/^[\w-]{11}$/.test(trimmed)) return trimmed;
+  const match = trimmed.match(/(?:youtu\.be\/|v=|\/embed\/|\/shorts\/)([\w-]{11})/);
+  return match ? match[1] : null;
+}
+
+/** Splits text on blank lines into paragraphs. */
+export function paragraphs(text: string | undefined): string[] {
+  return (text ?? "")
+    .split(/\n\s*\n/)
+    .map((part) => part.trim())
+    .filter(Boolean);
+}

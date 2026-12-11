@@ -5,7 +5,8 @@
 [build.environment]
   NODE_VERSION = "22"
 
-# Single-page app: send every route (like /project) to index.html
+# Real files (like /admin/ for the admin panel) are served as they are.
+# Single-page app: send every other route (like /projects/...) to index.html
 [[redirects]]
   from = "/*"
   to = "/index.html"

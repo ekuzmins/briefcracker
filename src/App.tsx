@@ -1,4 +1,5 @@
 import { type PointerEvent as ReactPointerEvent, useEffect, useRef, useState } from "react";
+import { type Project, findProject, paragraphs, projects, youtubeId } from "./projects";
 
 const assets = "/assets";
 
@@ -16,13 +17,6 @@ const titleLetters = [
   ["E", 456.37, 62.84, 51.407, 67.292, -6.48],
   ["R", 498.81, 55.93, 57.583, 69.178, -8.48],
 ] as const;
-
-const projects = [
-  "Stop excuses, start moving",
-  "Energy Vampires",
-  "Energy Vampires",
-  "Stop excuses, start moving",
-];
 
 const prefersReducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -152,7 +146,13 @@ function SiteFooter({ id, project = false }: { id: string; project?: boolean }) 
   );
 }
 
-function LandingPage({ openProject, goHome }: { openProject: () => void; goHome: () => void }) {
+function LandingPage({
+  openProject,
+  goHome,
+}: {
+  openProject: (slug: string) => void;
+  goHome: () => void;
+}) {
   return (
     <main>
       <section
@@ -173,13 +173,7 @@ function LandingPage({ openProject, goHome }: { openProject: () => void; goHome:
             KLINTA VERBELE
           </a>
           <nav aria-label="Main navigation">
-            <a
-              href="/project"
-              onClick={(event) => {
-                event.preventDefault();
-                openProject();
-              }}
-            >
+            <a href="#works" onClick={(event) => scrollToSection(event, "works")}>
               WORKS
             </a>
             <a href="#contacts" onClick={(event) => scrollToSection(event, "contacts")}>
@@ -274,24 +268,24 @@ function LandingPage({ openProject, goHome }: { openProject: () => void; goHome:
         </p>
         <img className="works-star" src={`${assets}/1d81a.svg`} width="25" height="25" alt="" />
         <div className="project-grid">
-          {projects.map((title, index) => (
+          {projects.map((project, index) => (
             <article
               className="project"
-              key={`${title}-${index}`}
+              key={project.slug}
               data-reveal="card"
               data-reveal-delay={String((index % 2) * 100)}
             >
               <a
-                href="/project"
+                href={`/projects/${project.slug}`}
                 onClick={(event) => {
                   event.preventDefault();
-                  openProject();
+                  openProject(project.slug);
                 }}
               >
                 <div className="project-image">
-                  <img src={`${assets}/65dd4.png`} alt="" />
+                  <img src={project.cover} alt={project.coverAlt ?? ""} loading="lazy" />
                 </div>
-                <h2>{title}</h2>
+                <h2>{project.title}</h2>
               </a>
             </article>
           ))}
@@ -324,9 +318,26 @@ function ProjectFooter() {
   return <SiteFooter id="project-contacts" project />;
 }
 
-function ProjectPage({ onBack, onHome }: { onBack: () => void; onHome: () => void }) {
+function ProjectPage({
+  project,
+  onBack,
+  onHome,
+}: {
+  project: Project;
+  onBack: () => void;
+  onHome: () => void;
+}) {
   const [videoPlaying, setVideoPlaying] = useState(false);
   const [videoLoaded, setVideoLoaded] = useState(false);
+  const videoId = youtubeId(project.videoUrl);
+  const poster = project.videoPoster || project.cover;
+  const facts = [
+    ["My role:", project.role],
+    ["Client:", project.client],
+    ["Agency:", project.agency],
+    ["Awards:", project.awards],
+  ].filter(([, value]) => value && value.trim()) as [string, string][];
+  const gallery = (project.gallery ?? []).filter((item) => item?.image);
 
   return (
     <main className="project-page">
@@ -344,10 +355,10 @@ function ProjectPage({ onBack, onHome }: { onBack: () => void; onHome: () => voi
           </a>
           <nav aria-label="Project navigation">
             <a
-              href="/project"
+              href="/#works"
               onClick={(event) => {
                 event.preventDefault();
-                window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? "auto" : "smooth" });
+                onBack();
               }}
             >
               WORKS
@@ -363,124 +374,117 @@ function ProjectPage({ onBack, onHome }: { onBack: () => void; onHome: () => voi
 
         <BackLink onBack={onBack} />
         <h1 data-reveal="text" data-reveal-delay="80">
-          Stop excuses,
-          <br />
-          start moving
+          {project.pageTitle || project.title}
         </h1>
         <div className="project-story" data-reveal="text" data-reveal-delay="140">
-          <p>
-            “High Five!” (Dod Pieci!) is an annual charity marathon. In 2025, it raised funds for
-            children with neurological movement disorders who need rehabilitation to gain
-            independence.
-          </p>
-          <p>
-            In a country where 61% of people are physically inactive, the campaign exposed a
-            paradox: those who can move often choose not to, while hundreds of children fight every
-            day for the chance.
-          </p>
-          <p>The campaign mobilised the nation and raised a record-breaking €1,001,388.</p>
+          {paragraphs(project.story).map((text, index) => (
+            <p key={index}>{text}</p>
+          ))}
         </div>
         <div className="project-hero-image" data-reveal="media" data-reveal-delay="160">
-          <img src={`${assets}/65dd4.png`} alt="Boy holding a basketball on stage" />
+          <img src={project.cover} alt={project.coverAlt ?? ""} />
         </div>
-        <dl className="project-facts" data-reveal="text">
-          <div>
-            <dt>My role:</dt>
-            <dd>
-              CREATIVE
-              <br />
-              DIRECTION
-            </dd>
-          </div>
-          <div>
-            <dt>Client:</dt>
-            <dd>DOD 5</dd>
-          </div>
-          <div>
-            <dt>Agency:</dt>
-            <dd>Magic</dd>
-          </div>
-          <div>
-            <dt>Awards:</dt>
-            <dd>
-              Baltic Best - Bronze
-              <br />
-              Mi:t&amp;Links - Silver, Bronze
-            </dd>
-          </div>
-        </dl>
+        {facts.length > 0 && (
+          <dl className="project-facts" data-reveal="text">
+            {facts.map(([label, value]) => (
+              <div key={label}>
+                <dt>{label}</dt>
+                <dd>{value}</dd>
+              </div>
+            ))}
+          </dl>
+        )}
       </section>
 
       <section className="project-media">
-        <div className="featured-media" data-reveal="media">
-          {videoPlaying ? (
-            <div className={`video-inline ${videoLoaded ? "is-loaded" : ""}`}>
-              <img className="video-inline-poster" src={`${assets}/e4321.png`} alt="" />
-              <iframe
-                src="https://www.youtube-nocookie.com/embed/ScMzIvxBSi4?autoplay=1&rel=0&playsinline=1"
-                title="High Five campaign video"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                referrerPolicy="strict-origin-when-cross-origin"
-                allowFullScreen
-                onLoad={() => setVideoLoaded(true)}
-              />
-            </div>
-          ) : (
-            <button
-              className="video-trigger"
-              type="button"
-              aria-label="Play the High Five campaign video"
-              onClick={() => setVideoPlaying(true)}
-            >
-              <img
-                className="video-poster"
-                src={`${assets}/e4321.png`}
-                alt="High Five campaign film still"
-              />
-              <img
-                className="play-icon"
-                src={`${assets}/6f718.svg`}
-                width="107"
-                height="107"
-                alt=""
-              />
-            </button>
-          )}
-        </div>
-        <img
-          className="campaign-posters"
-          src={`${assets}/32d75.png`}
-          alt="High Five campaign posters"
-          data-reveal="media"
-        />
+        {videoId && (
+          <div className="featured-media" data-reveal="media">
+            {videoPlaying ? (
+              <div className={`video-inline ${videoLoaded ? "is-loaded" : ""}`}>
+                <img className="video-inline-poster" src={poster} alt="" />
+                <iframe
+                  src={`https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&rel=0&playsinline=1`}
+                  title={`${project.title} video`}
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  referrerPolicy="strict-origin-when-cross-origin"
+                  allowFullScreen
+                  onLoad={() => setVideoLoaded(true)}
+                />
+              </div>
+            ) : (
+              <button
+                className="video-trigger"
+                type="button"
+                aria-label={`Play the ${project.title} video`}
+                onClick={() => setVideoPlaying(true)}
+              >
+                <img className="video-poster" src={poster} alt="" />
+                <img
+                  className="play-icon"
+                  src={`${assets}/6f718.svg`}
+                  width="107"
+                  height="107"
+                  alt=""
+                />
+              </button>
+            )}
+          </div>
+        )}
+        {gallery.map((item, index) => (
+          <img
+            className="campaign-posters"
+            key={`${item.image}-${index}`}
+            src={item.image}
+            alt={item.alt ?? ""}
+            loading="lazy"
+            data-reveal="media"
+          />
+        ))}
         <BackLink onBack={onBack} dark />
       </section>
 
       <ProjectFooter />
-
     </main>
   );
 }
 
+type Route = { name: "home" } | { name: "project"; slug: string };
+
+function readRoute(): Route {
+  const path = window.location.pathname.replace(/\/+$/, "");
+  const match = path.match(/^\/projects\/([^/]+)$/);
+  if (match && findProject(decodeURIComponent(match[1]))) {
+    return { name: "project", slug: decodeURIComponent(match[1]) };
+  }
+  // Old single-project link (/project) -> first project
+  if (path === "/project" && projects[0]) {
+    window.history.replaceState({}, "", `/projects/${projects[0].slug}`);
+    return { name: "project", slug: projects[0].slug };
+  }
+  return { name: "home" };
+}
+
+const routeKey = (route: Route) => (route.name === "project" ? `project:${route.slug}` : "home");
+
 export default function App() {
-  const [projectOpen, setProjectOpen] = useState(() => window.location.pathname === "/project");
+  const [route, setRoute] = useState<Route>(readRoute);
   const [pageVisible, setPageVisible] = useState(true);
   const transitionTimer = useRef<number | undefined>(undefined);
-  const projectOpenRef = useRef(projectOpen);
-  projectOpenRef.current = projectOpen;
+  const routeRef = useRef(route);
+  routeRef.current = route;
 
   useEffect(() => {
     const syncRoute = () => {
-      const targetProjectOpen = window.location.pathname === "/project";
-      if (targetProjectOpen === projectOpenRef.current) return;
+      const target = readRoute();
+      if (routeKey(target) === routeKey(routeRef.current)) return;
       const delay = prefersReducedMotion() ? 0 : 280;
 
       setPageVisible(false);
       window.clearTimeout(transitionTimer.current);
       transitionTimer.current = window.setTimeout(() => {
-        setProjectOpen(targetProjectOpen);
+        setRoute(target);
         requestAnimationFrame(() => {
-          if (targetProjectOpen) {
+          if (target.name === "project") {
             window.scrollTo({ top: 0, behavior: "instant" });
           } else if (window.location.hash === "#works") {
             document.querySelector("#works")?.scrollIntoView();
@@ -541,10 +545,10 @@ export default function App() {
       cancelAnimationFrame(frame);
       observer?.disconnect();
     };
-  }, [projectOpen]);
+  }, [routeKey(route)]);
 
-  function switchRoute(targetProjectOpen: boolean, url: string, destination: "top" | "works") {
-    if (targetProjectOpen === projectOpen) {
+  function switchRoute(target: Route, url: string, destination: "top" | "works") {
+    if (routeKey(target) === routeKey(route)) {
       if (destination === "top") {
         window.scrollTo({ top: 0, behavior: "smooth" });
       } else {
@@ -558,7 +562,7 @@ export default function App() {
     window.clearTimeout(transitionTimer.current);
     transitionTimer.current = window.setTimeout(() => {
       window.history.pushState({}, "", url);
-      setProjectOpen(targetProjectOpen);
+      setRoute(target);
       transitionTimer.current = undefined;
 
       requestAnimationFrame(() => {
@@ -572,27 +576,29 @@ export default function App() {
     }, delay);
   }
 
-  function openProject() {
-    switchRoute(true, "/project", "top");
+  function openProject(slug: string) {
+    switchRoute({ name: "project", slug }, `/projects/${slug}`, "top");
   }
 
   function closeProject() {
-    switchRoute(false, "/#works", "works");
+    switchRoute({ name: "home" }, "/#works", "works");
   }
 
   function goHome() {
-    if (!projectOpen) {
+    if (route.name === "home") {
       if (window.location.hash) window.history.pushState({}, "", "/");
       window.scrollTo({ top: 0, behavior: "smooth" });
       return;
     }
-    switchRoute(false, "/", "top");
+    switchRoute({ name: "home" }, "/", "top");
   }
+
+  const project = route.name === "project" ? findProject(route.slug) : undefined;
 
   return (
     <div className={`page-transition-view ${pageVisible ? "is-active" : ""}`}>
-      {projectOpen ? (
-        <ProjectPage onBack={closeProject} onHome={goHome} />
+      {project ? (
+        <ProjectPage key={project.slug} project={project} onBack={closeProject} onHome={goHome} />
       ) : (
         <LandingPage openProject={openProject} goHome={goHome} />
       )}
