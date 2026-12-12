@@ -34,15 +34,18 @@ function bendHeroImage(event: ReactPointerEvent<HTMLElement>) {
   }
 
   const hero = event.currentTarget;
-  const bounds = hero.getBoundingClientRect();
-  const x = (event.clientX - bounds.left) / bounds.width;
-  const y = (event.clientY - bounds.top) / bounds.height;
+  const image = hero.querySelector(".hero-image") ?? hero;
+  const bounds = image.getBoundingClientRect();
+  const clamp = (value: number) => Math.max(0, Math.min(1, value));
+  // 0..1 across the photo (the text side counts as the photo's left edge)
+  const x = clamp((event.clientX - bounds.left) / bounds.width);
+  const y = clamp((event.clientY - bounds.top) / bounds.height);
 
-  hero.style.setProperty("--hero-shift-x", `${(x - 0.5) * 14}px`);
-  hero.style.setProperty("--hero-shift-y", `${(y - 0.5) * 10}px`);
-  hero.style.setProperty("--hero-rotate-x", `${(0.5 - y) * 1.8}deg`);
-  hero.style.setProperty("--hero-rotate-y", `${(x - 0.5) * 2.2}deg`);
-  hero.style.setProperty("--hero-follow-duration", "160ms");
+  hero.style.setProperty("--hero-shift-x", `${(x - 0.5) * 20}px`);
+  hero.style.setProperty("--hero-shift-y", `${(y - 0.5) * 14}px`);
+  hero.style.setProperty("--hero-rotate-x", `${(0.5 - y) * 10}deg`);
+  hero.style.setProperty("--hero-rotate-y", `${(x - 0.5) * 15}deg`);
+  hero.style.setProperty("--hero-follow-duration", "420ms");
 }
 
 function resetHeroImage(event: ReactPointerEvent<HTMLElement>) {
@@ -51,7 +54,7 @@ function resetHeroImage(event: ReactPointerEvent<HTMLElement>) {
   hero.style.setProperty("--hero-shift-y", "0px");
   hero.style.setProperty("--hero-rotate-x", "0deg");
   hero.style.setProperty("--hero-rotate-y", "0deg");
-  hero.style.setProperty("--hero-follow-duration", "520ms");
+  hero.style.setProperty("--hero-follow-duration", "900ms");
 }
 
 function Star({ className, muted = false }: { className: string; muted?: boolean }) {
@@ -243,8 +246,11 @@ function LandingPage({
       </section>
 
       <section className="about" id="about">
-        <div className="about-character" data-reveal="media">
-          <img src={`${assets}/b543e.png`} alt="Nutcracker close-up" />
+        <div className="about-character" data-reveal="peek">
+          {/* Three stacked layers of the same picture: body, moving jaw, paper in front */}
+          <img src={`${assets}/about-nutcracker.webp`} alt="Nutcracker close-up" />
+          <img className="about-jaw" src={`${assets}/about-jaw.webp`} alt="" />
+          <img src={`${assets}/about-front.webp`} alt="" />
         </div>
         <div className="about-copy">
           <p className="about-first" data-reveal="text">
@@ -565,11 +571,14 @@ export default function App() {
         (entries) => {
           entries.forEach((entry) => {
             if (!entry.isIntersecting) return;
+            // The About nutcracker rises only once most of its spot is on screen
+            const element = entry.target as HTMLElement;
+            if (element.dataset.reveal === "peek" && entry.intersectionRatio < 0.75) return;
             entry.target.classList.add("is-visible");
             observer?.unobserve(entry.target);
           });
         },
-        { threshold: 0.14, rootMargin: "0px 0px -8% 0px" },
+        { threshold: [0.14, 0.5, 0.75, 1], rootMargin: "0px 0px -8% 0px" },
       );
 
       elements.forEach((element) => {
