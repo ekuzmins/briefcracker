@@ -1,5 +1,14 @@
 import { type PointerEvent as ReactPointerEvent, type SyntheticEvent, useEffect, useRef, useState } from "react";
-import { type Project, findProject, lines, paragraphs, projectCredits, projectVideos, projects } from "./projects";
+import {
+  type MediaItem,
+  type Project,
+  findProject,
+  lines,
+  paragraphs,
+  projectCredits,
+  projectMedia,
+  projects,
+} from "./projects";
 
 const assets = "/assets";
 
@@ -381,6 +390,21 @@ function ProjectVideo({
   );
 }
 
+function ProjectMediaItem({ item, title }: { item: MediaItem; title: string }) {
+  if (item.kind === "video") {
+    return <ProjectVideo videoId={item.id} poster={item.poster} title={`${title} video`} />;
+  }
+  return (
+    <img
+      className="campaign-posters"
+      src={item.src}
+      alt={item.alt ?? ""}
+      loading="lazy"
+      data-reveal="media"
+    />
+  );
+}
+
 function ProjectPage({
   project,
   onBack,
@@ -390,12 +414,11 @@ function ProjectPage({
   onBack: () => void;
   onHome: () => void;
 }) {
-  const videos = projectVideos(project);
+  const media = projectMedia(project);
   const story = paragraphs(project.story);
   const credits = projectCredits(project);
   const awards = lines(project.awards);
-  const gallery = (project.gallery ?? []).filter((item) => item?.image);
-  const hasMedia = videos.length > 0 || gallery.length > 0;
+  const hasMedia = media.length > 0;
 
   return (
     <main className="project-page">
@@ -480,26 +503,21 @@ function ProjectPage({
 
       {hasMedia && (
       <section className="project-media">
-        {videos.map((video, index) => (
-          <div className="media-block" key={`video-${video.id}-${index}`}>
-            {video.label && <p className="media-label">{video.label}</p>}
-            <ProjectVideo
-              videoId={video.id}
-              poster={video.poster}
-              title={video.label || (videos.length > 1 ? `${project.title} video ${index + 1}` : `${project.title} video`)}
-            />
-          </div>
-        ))}
-        {gallery.map((item, index) => (
-          <div className="media-block" key={`image-${item.image}-${index}`}>
-            {item.label && <p className="media-label">{item.label}</p>}
-            <img
-              className="campaign-posters"
-              src={item.image}
-              alt={item.alt ?? ""}
-              loading="lazy"
-              data-reveal="media"
-            />
+        {media.map((block, index) => (
+          <div className={`media-block ${block.kind === "row" ? "media-block-row" : ""}`} key={index}>
+            {block.label && <p className="media-label">{block.label}</p>}
+            {block.kind === "row" ? (
+              <div className="media-pair">
+                {block.items.map((item, itemIndex) => (
+                  <div className="media-item" key={itemIndex}>
+                    {item.label && <p className="media-label">{item.label}</p>}
+                    <ProjectMediaItem item={item} title={item.label || block.label || project.title} />
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <ProjectMediaItem item={block.item} title={block.label || project.title} />
+            )}
           </div>
         ))}
         <BackLink onBack={onBack} dark />

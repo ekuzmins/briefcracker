@@ -21,19 +21,20 @@
     }
   ],
   "awards": "Mi:t&Links - Silver, Bronze\nKIAF - Silver\nBalticBest - Bronze",
-  "videos": [
+  "media": [
     {
+      "type": "video",
       "label": "Case film",
       "url": "https://www.youtube.com/watch?v=JYC6IRUwubU",
       "poster": "/uploads/stop-excuses-video-poster.jpg"
     },
     {
+      "type": "video",
       "url": "https://www.youtube.com/watch?v=VkPizuCoqwE",
       "poster": "/uploads/Screenshot 2026-12-11 at 18.05.07.png"
-    }
-  ],
-  "gallery": [
+    },
     {
+      "type": "image",
       "label": "Campaign visuals",
       "image": "/uploads/stop-excuses-posters.jpg",
       "alt": "\"High Five\" campaign posters"

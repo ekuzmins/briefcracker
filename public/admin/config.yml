@@ -93,44 +93,102 @@ collections:
         required: false
         hint: One award per line. Shown under the main image in two columns.
 
-      - name: videos
-        label: Videos
-        label_singular: Video
+      - name: media
+        label: Media (videos and images)
+        label_singular: Media block
         widget: list
         required: false
-        hint: Add as many YouTube videos as you need, or none. They are shown in this order, above the images.
-        summary: "{{fields.label}} {{fields.url}}"
-        fields:
-          - name: label
-            label: Label
-            widget: string
-            required: false
-            hint: Small heading above the video, e.g. CASE FILM. Leave empty for none.
-          - name: url
-            label: YouTube link
-            widget: string
-            hint: Paste any YouTube link.
-          - name: poster
-            label: Preview image
-            widget: image
-            required: false
-            hint: Shown with the play button before the video starts. If empty, the video's own YouTube thumbnail is used.
-
-      - name: gallery
-        label: Images below the videos
-        label_singular: Image
-        widget: list
-        required: false
-        fields:
-          - name: label
-            label: Label
-            widget: string
-            required: false
-            hint: Small heading above the image, e.g. CAMPAIGN VISUALS. Leave empty for none.
+        hint: Add videos, images or two items side by side. Drag the blocks to change their order.
+        types:
+          - name: video
+            label: Video
+            widget: object
+            summary: "{{fields.label}} {{fields.url}}"
+            fields:
+              - name: label
+                label: Label
+                widget: string
+                required: false
+                hint: Small heading above, e.g. CASE FILM. Leave empty for none.
+              - name: url
+                label: YouTube link
+                widget: string
+                hint: Paste any YouTube link.
+              - name: poster
+                label: Preview image
+                widget: image
+                required: false
+                hint: Shown with the play button. If empty, the YouTube thumbnail is used.
           - name: image
             label: Image
-            widget: image
-          - name: alt
-            label: Image description
-            widget: string
-            required: false
+            widget: object
+            summary: "{{fields.label}} {{fields.image}}"
+            fields:
+              - name: label
+                label: Label
+                widget: string
+                required: false
+                hint: Small heading above, e.g. CAMPAIGN VISUALS. Leave empty for none.
+              - name: image
+                label: Image
+                widget: image
+              - name: alt
+                label: Image description
+                widget: string
+                required: false
+                hint: Short description for screen readers and search engines (not shown on the page).
+          - name: row
+            label: Two in a row
+            widget: object
+            summary: "Two in a row {{fields.label}}"
+            fields:
+              - name: label
+                label: Label
+                widget: string
+                required: false
+                hint: Small heading above both items. Leave empty for none.
+              - name: items
+                label: Items (left, then right)
+                label_singular: Item
+                widget: list
+                min: 2
+                max: 2
+                hint: Add exactly two items. On phones they are shown one under the other.
+                types:
+                  - name: video
+                    label: Video
+                    widget: object
+                    summary: "{{fields.label}} {{fields.url}}"
+                    fields:
+                      - name: label
+                        label: Label
+                        widget: string
+                        required: false
+                        hint: Small heading above, e.g. CASE FILM. Leave empty for none.
+                      - name: url
+                        label: YouTube link
+                        widget: string
+                        hint: Paste any YouTube link.
+                      - name: poster
+                        label: Preview image
+                        widget: image
+                        required: false
+                        hint: Shown with the play button. If empty, the YouTube thumbnail is used.
+                  - name: image
+                    label: Image
+                    widget: object
+                    summary: "{{fields.label}} {{fields.image}}"
+                    fields:
+                      - name: label
+                        label: Label
+                        widget: string
+                        required: false
+                        hint: Small heading above, e.g. CAMPAIGN VISUALS. Leave empty for none.
+                      - name: image
+                        label: Image
+                        widget: image
+                      - name: alt
+                        label: Image description
+                        widget: string
+                        required: false
+                        hint: Short description for screen readers and search engines (not shown on the page).

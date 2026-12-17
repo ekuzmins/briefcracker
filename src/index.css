@@ -2342,3 +2342,53 @@ html:not(.fonts-ready) .hero-logo h1 > span {
     height: 37.19px;
   }
 }
+
+/* ---------- Media "Two in a row" ---------- */
+
+.media-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: start;
+  gap: 2.222vw;
+}
+
+.media-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2.222vw;
+  min-width: 0;
+}
+
+.media-pair .featured-media .play-icon {
+  width: 5vw;
+  height: 5vw;
+}
+
+@media (max-width: 900px) {
+  .media-pair,
+  .media-item {
+    gap: 16px;
+  }
+
+  .media-pair .featured-media .play-icon {
+    width: 56px;
+    height: 56px;
+  }
+}
+
+@media (max-width: 620px) {
+  /* On phones the two items stack */
+  .media-pair {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .media-item {
+    gap: 12px;
+  }
+
+  .media-pair .featured-media .play-icon {
+    width: 48px;
+    height: 48px;
+  }
+}
