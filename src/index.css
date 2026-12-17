@@ -496,11 +496,6 @@ html:not(.fonts-ready) .hero-logo h1 > span {
   height: 100%;
   opacity: 0;
   pointer-events: none;
-  transition: opacity 300ms ease;
-}
-
-.hero-image.is-turning .hero-turn {
-  opacity: 1;
 }
 
 @media (max-width: 620px) {

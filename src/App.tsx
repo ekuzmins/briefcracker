@@ -114,6 +114,7 @@ function useHeroTurn(heroRef: { current: HTMLElement | null }) {
         velocity = 0;
       }
       draw();
+      fade();
       if (current === target) {
         animation = 0;
         lastTime = 0;
@@ -136,6 +137,10 @@ function useHeroTurn(heroRef: { current: HTMLElement | null }) {
       target = 0;
       start();
     };
+    // Facing forward = the sharp photo underneath; the video frames fade in as it turns
+    const fade = () => {
+      canvas.style.opacity = String(Math.min(1, Math.abs(current) / 1.5));
+    };
     const onResize = () => ready && draw();
 
     const load = () => {
@@ -150,6 +155,7 @@ function useHeroTurn(heroRef: { current: HTMLElement | null }) {
           if (cancelled) return;
           ready = true;
           draw();
+          fade();
           box.classList.add("is-turning");
           start();
         })
