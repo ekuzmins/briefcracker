@@ -68,7 +68,9 @@ function useHeroTurn(heroRef: { current: HTMLElement | null }) {
     let cancelled = false;
     let target = 0;
     let current = 0;
+    let velocity = 0;
     let animation = 0;
+    let lastTime = 0;
 
     const draw = () => {
       const width = box.clientWidth;
@@ -97,11 +99,27 @@ function useHeroTurn(heroRef: { current: HTMLElement | null }) {
       }
     };
 
-    const tick = () => {
-      current += (target - current) * 0.05;
-      if (Math.abs(target - current) < 0.01) current = target;
+    // Soft spring: starts gently, speeds up, settles without overshooting.
+    // Runs in fixed 60 fps steps so it feels the same on every screen.
+    const tick = (time: number) => {
+      const steps = lastTime ? Math.min(6, Math.max(1, Math.round((time - lastTime) / (1000 / 60)))) : 1;
+      lastTime = time;
+      for (let i = 0; i < steps; i++) {
+        velocity += (target - current) * 0.005;
+        velocity *= 0.86;
+        current += velocity;
+      }
+      if (Math.abs(target - current) < 0.02 && Math.abs(velocity) < 0.005) {
+        current = target;
+        velocity = 0;
+      }
       draw();
-      animation = current === target ? 0 : requestAnimationFrame(tick);
+      if (current === target) {
+        animation = 0;
+        lastTime = 0;
+      } else {
+        animation = requestAnimationFrame(tick);
+      }
     };
     const start = () => {
       if (ready && !animation) animation = requestAnimationFrame(tick);
