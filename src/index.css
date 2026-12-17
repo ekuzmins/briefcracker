@@ -485,11 +485,28 @@ html:not(.fonts-ready) .hero-logo h1 > span {
   height: 100%;
   object-fit: cover;
   object-position: center top;
-  transform: translate3d(var(--hero-shift-x), var(--hero-shift-y), 0) rotateX(var(--hero-rotate-x))
-    rotateY(var(--hero-rotate-y)) scale(var(--hero-scale));
-  transform-origin: 50% 55%;
-  transition: transform var(--hero-follow-duration) cubic-bezier(0.22, 1, 0.36, 1);
-  will-change: transform;
+}
+
+/* Turning nutcracker: canvas on top of the photo, shown once its frames have loaded */
+.hero-turn {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 300ms ease;
+}
+
+.hero-image.is-turning .hero-turn {
+  opacity: 1;
+}
+
+@media (max-width: 620px) {
+  .hero-turn {
+    display: none;
+  }
 }
 
 .about {
