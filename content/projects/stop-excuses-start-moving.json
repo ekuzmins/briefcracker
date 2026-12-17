@@ -6,12 +6,24 @@
   "cover": "/uploads/stop-excuses-main.jpg",
   "coverAlt": "Campaign \"Stop excuses. Start moving.\"",
   "story": "Children with neurological movement disorders motivating one of the most sedentary nations in Europe to move, helping to change the habits of Latvians and raise a record-breaking €1,001,388 for their own chance to move independently.",
-  "role": "CREATIVE\nDIRECTION",
-  "client": "Latvian Public Service Media",
-  "agency": "Magic",
+  "credits": [
+    {
+      "label": "My role",
+      "name": "Creative direction"
+    },
+    {
+      "label": "Agency",
+      "name": "Magic"
+    },
+    {
+      "label": "Client",
+      "name": "Latvian Public Service Media"
+    }
+  ],
   "awards": "Mi:t&Links - Silver, Bronze\nKIAF - Silver\nBalticBest - Bronze",
   "videos": [
     {
+      "label": "Case film",
       "url": "https://www.youtube.com/watch?v=JYC6IRUwubU",
       "poster": "/uploads/stop-excuses-video-poster.jpg"
     },
@@ -22,6 +34,7 @@
   ],
   "gallery": [
     {
+      "label": "Campaign visuals",
       "image": "/uploads/stop-excuses-posters.jpg",
       "alt": "\"High Five\" campaign posters"
     }

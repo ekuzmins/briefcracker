@@ -1,5 +1,5 @@
 import { type PointerEvent as ReactPointerEvent, type SyntheticEvent, useEffect, useRef, useState } from "react";
-import { type Project, findProject, paragraphs, projectVideos, projects } from "./projects";
+import { type Project, findProject, lines, paragraphs, projectCredits, projectVideos, projects } from "./projects";
 
 const assets = "/assets";
 
@@ -392,18 +392,14 @@ function ProjectPage({
 }) {
   const videos = projectVideos(project);
   const story = paragraphs(project.story);
-  const facts = [
-    ["My role:", project.role],
-    ["Client:", project.client],
-    ["Agency:", project.agency],
-    ["Awards:", project.awards],
-  ].filter(([, value]) => value && value.trim()) as [string, string][];
+  const credits = projectCredits(project);
+  const awards = lines(project.awards);
   const gallery = (project.gallery ?? []).filter((item) => item?.image);
   const hasMedia = videos.length > 0 || gallery.length > 0;
 
   return (
     <main className="project-page">
-      <section className={`project-intro ${project.cover ? "" : "no-hero-image"}`}>
+      <section className="project-intro">
         <header className="site-header" data-reveal="text">
           <a
             className="brand"
@@ -438,49 +434,73 @@ function ProjectPage({
         <h1 data-reveal="text" data-reveal-delay="80">
           {project.pageTitle || project.title}
         </h1>
-        {story.length > 0 && (
-          <div className="project-story" data-reveal="text" data-reveal-delay="140">
-            {story.map((text, index) => (
-              <p key={index}>{text}</p>
-            ))}
-          </div>
-        )}
-        {project.cover && (
-          <div className="project-hero-image" data-reveal="media" data-reveal-delay="160">
-            <img src={project.cover} alt={project.coverAlt ?? ""} />
-          </div>
-        )}
-        {facts.length > 0 && (
-          <dl className="project-facts" data-reveal="text">
-            {facts.map(([label, value]) => (
-              <div key={label}>
-                <dt>{label}</dt>
-                <dd>{value}</dd>
+
+        <div className="project-columns">
+          <div className="project-text">
+            {story.length > 0 && (
+              <div className="project-story" data-reveal="text" data-reveal-delay="140">
+                {story.map((text, index) => (
+                  <p key={index}>{text}</p>
+                ))}
               </div>
-            ))}
-          </dl>
-        )}
+            )}
+            {credits.length > 0 && (
+              <div className="project-credits" data-reveal="text">
+                <h2>Credits:</h2>
+                <ul>
+                  {credits.map((credit, index) => (
+                    <li key={index}>
+                      {credit.label ? `${credit.label} - ${credit.name}` : credit.name}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+          </div>
+
+          <div className="project-side">
+            {project.cover && (
+              <div className="project-hero-image" data-reveal="media" data-reveal-delay="160">
+                <img src={project.cover} alt={project.coverAlt ?? ""} />
+              </div>
+            )}
+            {awards.length > 0 && (
+              <div className="project-awards" data-reveal="text">
+                <h2>Awards:</h2>
+                <ul>
+                  {awards.map((award, index) => (
+                    <li key={index}>{award}</li>
+                  ))}
+                </ul>
+              </div>
+            )}
+          </div>
+        </div>
       </section>
 
       {hasMedia && (
       <section className="project-media">
         {videos.map((video, index) => (
-          <ProjectVideo
-            key={`${video.id}-${index}`}
-            videoId={video.id}
-            poster={video.poster}
-            title={videos.length > 1 ? `${project.title} video ${index + 1}` : `${project.title} video`}
-          />
+          <div className="media-block" key={`video-${video.id}-${index}`}>
+            {video.label && <p className="media-label">{video.label}</p>}
+            <ProjectVideo
+              videoId={video.id}
+              poster={video.poster}
+              title={video.label || (videos.length > 1 ? `${project.title} video ${index + 1}` : `${project.title} video`)}
+            />
+          </div>
         ))}
         {gallery.map((item, index) => (
-          <img
-            className="campaign-posters"
-            key={`${item.image}-${index}`}
-            src={item.image}
-            alt={item.alt ?? ""}
-            loading="lazy"
-            data-reveal="media"
-          />
+          <div className="media-block" key={`image-${item.image}-${index}`}>
+            {item.label && <p className="media-label">{item.label}</p>}
+            <img
+              className="campaign-posters"
+              src={item.image}
+              alt={item.alt ?? ""}
+              loading="lazy"
+              data-reveal="media"
+            />
+          </div>
         ))}
         <BackLink onBack={onBack} dark />
       </section>

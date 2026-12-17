@@ -70,27 +70,28 @@ collections:
         required: false
         hint: Leave an empty line between paragraphs.
 
-      - name: role
-        label: My role
-        widget: text
+      - name: credits
+        label: Credits
+        label_singular: Credit
+        widget: list
         required: false
-        hint: e.g. CREATIVE (Enter) DIRECTION. Empty fields are not shown.
-
-      - name: client
-        label: Client
-        widget: string
-        required: false
-
-      - name: agency
-        label: Agency
-        widget: string
-        required: false
+        hint: Shown under the story as "Role - Name", e.g. "My role - Creative direction", "Agency - Magic", "Director - Name Surname". Add as many as you need.
+        summary: "{{fields.label}} - {{fields.name}}"
+        fields:
+          - name: label
+            label: Role
+            widget: string
+            required: false
+            hint: e.g. My role, Agency, Client, Director, Producer
+          - name: name
+            label: Name
+            widget: string
 
       - name: awards
         label: Awards
         widget: text
         required: false
-        hint: One award per line.
+        hint: One award per line. Shown under the main image in two columns.
 
       - name: videos
         label: Videos
@@ -98,8 +99,13 @@ collections:
         widget: list
         required: false
         hint: Add as many YouTube videos as you need, or none. They are shown in this order, above the images.
-        summary: "{{fields.url}}"
+        summary: "{{fields.label}} {{fields.url}}"
         fields:
+          - name: label
+            label: Label
+            widget: string
+            required: false
+            hint: Small heading above the video, e.g. CASE FILM. Leave empty for none.
           - name: url
             label: YouTube link
             widget: string
@@ -116,6 +122,11 @@ collections:
         widget: list
         required: false
         fields:
+          - name: label
+            label: Label
+            widget: string
+            required: false
+            hint: Small heading above the image, e.g. CAMPAIGN VISUALS. Leave empty for none.
           - name: image
             label: Image
             widget: image

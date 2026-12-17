@@ -826,12 +826,6 @@ html:not(.fonts-ready) .hero-logo h1 > span {
   background: #59683f;
 }
 
-.project-intro {
-  position: relative;
-  height: 1345px;
-  background: #59683f url("/assets/5c1b9.svg") center / cover no-repeat;
-}
-
 .project-back {
   position: absolute;
   top: 117px;
@@ -859,112 +853,10 @@ html:not(.fonts-ready) .hero-logo h1 > span {
   opacity: 0.65;
 }
 
-.project-intro h1 {
-  position: absolute;
-  top: 244px;
-  left: 80px;
-  font-family: "Fraunces:Regular", serif;
-  font-size: 60px;
-  font-variation-settings:
-    "SOFT" 0,
-    "WONK" 1;
-  font-weight: 400;
-  letter-spacing: 0.02em;
-  line-height: normal;
-}
-
-.project-story {
-  position: absolute;
-  top: 457px;
-  left: 80px;
-  display: grid;
-  gap: 0;
-  width: 504px;
-  font-family: "DM Sans:Regular", sans-serif;
-  font-size: 24px;
-  font-variation-settings: "opsz" 14;
-  font-weight: 400;
-  letter-spacing: 0.02em;
-  line-height: normal;
-}
-
-.project-story p + p {
-  margin-top: 28px;
-}
-
-.project-hero-image {
-  position: absolute;
-  top: 457px;
-  left: calc(50% + 14px);
-  width: 626px;
-  height: 607px;
-  overflow: hidden;
-}
-
-.project-hero-image img {
-  width: 100%;
-  height: 103.18%;
-  object-fit: cover;
-  object-position: center bottom;
-}
-
-.project-facts {
-  position: absolute;
-  top: 1131px;
-  left: 80px;
-  display: grid;
-  grid-template-columns: 326px 328px 323px 1fr;
-  width: calc(100% - 160px);
-}
-
-.project-facts div {
-  min-width: 0;
-}
-
-.project-facts dt {
-  font-family: "Fraunces:Regular", serif;
-  font-size: 30px;
-  font-variation-settings:
-    "SOFT" 0,
-    "WONK" 1;
-  font-weight: 400;
-  letter-spacing: 0.02em;
-  line-height: normal;
-}
-
-.project-facts dd {
-  margin-top: 14px;
-  font-family: "DM Sans:Regular", sans-serif;
-  font-size: 24px;
-  font-variation-settings: "opsz" 14;
-  font-weight: 400;
-  letter-spacing: 0.02em;
-  line-height: normal;
-}
-
-.project-media {
-  position: relative;
-  height: 1628px;
-  padding-top: 113px;
-  color: var(--ink);
-  background: var(--cream);
-}
-
-.featured-media,
-.campaign-posters {
-  width: min(73.47%, 1058px);
-  height: 595px;
-  margin-inline: auto;
-}
 
 .featured-media {
   position: relative;
   overflow: hidden;
-}
-
-.campaign-posters {
-  display: block;
-  object-fit: cover;
 }
 
 /* ---------- Video: plays inside the page ---------- */
@@ -1050,15 +942,6 @@ html:not(.fonts-ready) .hero-logo h1 > span {
 
 .video-inline.is-loaded .video-inline-poster {
   opacity: 0;
-}
-
-.campaign-posters {
-  margin-top: 110px;
-}
-
-.project-media .project-back {
-  top: 1495px;
-  left: calc(50% - 52px);
 }
 
 .project-back-dark {
@@ -1190,68 +1073,6 @@ html:not(.fonts-ready) .hero-logo h1 > span {
     margin-left: -2.014vw;
   }
 
-  .project-intro {
-    height: auto;
-    padding: 190px 8% 85px;
-  }
-
-  .project-intro h1,
-  .project-story,
-  .project-hero-image,
-  .project-facts {
-    position: static;
-  }
-
-  .project-intro h1 {
-    font-size: 52px;
-  }
-
-  .project-story {
-    width: 100%;
-    margin-top: 70px;
-    font-size: 20px;
-  }
-
-  .project-hero-image {
-    width: 100%;
-    height: auto;
-    aspect-ratio: 626 / 607;
-    margin-top: 60px;
-  }
-
-  .project-facts {
-    grid-template-columns: 1fr 1fr;
-    gap: 48px;
-    width: 100%;
-    margin-top: 65px;
-  }
-
-  .project-media {
-    height: auto;
-    padding: 80px 0 145px;
-  }
-
-  .featured-media,
-  .campaign-posters {
-    width: 84%;
-    height: auto;
-    aspect-ratio: 1058 / 595;
-  }
-
-  .featured-media .play-icon {
-    width: 82px;
-    height: 82px;
-  }
-
-  .campaign-posters {
-    margin-top: 70px;
-  }
-
-  .project-media .project-back {
-    top: auto;
-    bottom: 55px;
-    left: calc(50% - 52px);
-  }
 }
 
 @media (max-width: 620px) {
@@ -1438,50 +1259,6 @@ html:not(.fonts-ready) .hero-logo h1 > span {
     line-height: 30px;
   }
 
-  .project-intro {
-    padding: 155px 24px 70px;
-  }
-
-  .project-intro .project-back {
-    top: 87px;
-    left: 24px;
-  }
-
-  .project-intro h1 {
-    font-size: 42px;
-  }
-
-  .project-story {
-    margin-top: 50px;
-    font-size: 17px;
-  }
-
-  .project-hero-image {
-    margin-top: 45px;
-  }
-
-  .project-facts {
-    gap: 35px 20px;
-    margin-top: 55px;
-  }
-
-  .project-facts dt {
-    font-size: 23px;
-  }
-
-  .project-facts dd {
-    font-size: 15px;
-  }
-
-  .featured-media,
-  .campaign-posters {
-    width: calc(100% - 48px);
-  }
-
-  .featured-media .play-icon {
-    width: 58px;
-    height: 58px;
-  }
 
   .project-footer {
     height: auto;
@@ -1937,105 +1714,6 @@ html:not(.fonts-ready) .hero-logo h1 > span {
     gap: 7.361vw;
   }
 
-  /* Project intro: grid in normal flow (same proportions as the original
-     1440px design) so any title, story or fact length fits. */
-  .project-intro {
-    display: grid;
-    height: auto;
-    padding: 16.944vw 5.556vw 7.4vw;
-    grid-template-columns: 35vw 43.472vw;
-    column-gap: 10.416vw;
-    align-items: start;
-  }
-
-  .project-intro .project-back {
-    top: 8.125vw;
-    left: 5.295vw;
-    gap: 0.903vw;
-    font-size: min(1.25vw, 18px);
-  }
-
-  .project-intro .project-back img {
-    width: 2.431vw;
-    height: 3.038vw;
-  }
-
-  .project-intro h1 {
-    position: static;
-    grid-column: 1;
-    grid-row: 1;
-    min-height: 14.792vw;
-    margin: 0;
-    font-size: min(4.167vw, 60px);
-  }
-
-  .project-story {
-    position: static;
-    grid-column: 1;
-    grid-row: 2;
-    width: auto;
-    margin: 0;
-    font-size: min(1.667vw, 24px);
-  }
-
-  .project-story p + p {
-    margin-top: 1.944vw;
-  }
-
-  .project-hero-image {
-    position: static;
-    grid-column: 2;
-    grid-row: 2;
-    width: 100%;
-    height: 42.153vw;
-    margin: 0;
-  }
-
-  .project-facts {
-    position: static;
-    grid-column: 1 / -1;
-    grid-row: 3;
-    grid-template-columns: 22.639vw 22.778vw 22.431vw 1fr;
-    gap: 0;
-    width: auto;
-    margin: 4.653vw 0 0;
-  }
-
-  .project-facts dt {
-    font-size: min(2.083vw, 30px);
-  }
-
-  .project-facts dd {
-    margin-top: 0.972vw;
-    font-size: min(1.667vw, 24px);
-  }
-
-  .project-media {
-    height: auto;
-    padding: 7.847vw 0 6.2vw;
-  }
-
-  .featured-media {
-    width: 73.472vw;
-    height: 41.319vw;
-    margin-bottom: 7.639vw;
-  }
-
-  .campaign-posters {
-    width: 73.472vw;
-    height: auto;
-    margin-top: 0;
-    margin-bottom: 7.639vw;
-  }
-
-  .featured-media .play-icon {
-    width: 7.431vw;
-    height: 7.431vw;
-  }
-
-  .project-media .project-back {
-    margin-top: -1.9vw;
-  }
 
   .project-footer {
     height: 34.861vw;
@@ -2157,45 +1835,6 @@ html:not(.fonts-ready) .hero-logo h1 > span {
   }
 }
 
-/* ---------- Project page: shared flow rules (all screen sizes) ---------- */
-
-.project-intro h1,
-.project-facts dd {
-  white-space: pre-line;
-}
-
-/* Bottom BACK link sits under the last image instead of a fixed position */
-.project-media .project-back {
-  position: relative;
-  top: auto;
-  right: auto;
-  bottom: auto;
-  left: auto;
-  width: fit-content;
-  margin-right: auto;
-  margin-left: auto;
-}
-
-.campaign-posters {
-  height: auto;
-  object-fit: contain;
-}
-
-@media (max-width: 900px) {
-  .project-media {
-    padding-bottom: 64px;
-  }
-
-  .featured-media,
-  .campaign-posters {
-    margin-bottom: 48px;
-  }
-
-  .campaign-posters {
-    margin-top: 0;
-    aspect-ratio: auto;
-  }
-}
 
 /* ---------- Missing content: nothing empty is shown ---------- */
 
@@ -2225,13 +1864,6 @@ html:not(.fonts-ready) .hero-logo h1 > span {
   transform: none;
 }
 
-/* Project page without a main image: the story uses the wider space */
-@media (min-width: 621px) {
-  .no-hero-image .project-story {
-    grid-column: 1 / -1;
-    max-width: 62vw;
-  }
-}
 
 /* ---------- About nutcracker: peeks up from the section edge ---------- */
 
@@ -2323,5 +1955,390 @@ html:not(.fonts-ready) .hero-logo h1 > span {
 @media (prefers-reduced-motion: reduce) {
   .about-character[data-reveal="peek"].is-visible .about-jaw {
     animation: none;
+  }
+}
+
+/* =====================================================================
+   Project page layout (Figma "Project page" 1440 / "Project page — Mobile" 390)
+   Desktop sizes scale with the window from the 1440px design.
+   ===================================================================== */
+
+.project-intro {
+  position: relative;
+  padding: 10.278vw 5.556vw 7.431vw;
+  background: #59683f url("/assets/5c1b9.svg") center / cover no-repeat;
+}
+
+.project-intro .project-back,
+.project-media .project-back {
+  position: relative;
+  inset: auto;
+  width: fit-content;
+}
+
+.project-intro .project-back {
+  margin-left: -0.365vw;
+}
+
+.project-intro h1 {
+  margin: 5.9vw 0 0;
+  font-family: "Fraunces:Regular", serif;
+  font-size: min(4.167vw, 60px);
+  font-variation-settings:
+    "SOFT" 0,
+    "WONK" 1;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  line-height: normal;
+  white-space: pre-line;
+}
+
+/* Story + credits on the left, image + awards on the right */
+.project-columns {
+  display: grid;
+  grid-template-columns: 35vw 43.611vw;
+  justify-content: space-between;
+  align-items: start;
+  margin-top: 4.514vw;
+}
+
+.project-story {
+  font-family: "DM Sans:Regular", sans-serif;
+  font-size: min(1.667vw, 24px);
+  font-variation-settings: "opsz" 14;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  line-height: normal;
+}
+
+.project-story p + p {
+  margin-top: 2.15vw;
+}
+
+.project-credits h2,
+.project-awards h2 {
+  font-family: "Fraunces:Regular", serif;
+  font-variation-settings:
+    "SOFT" 0,
+    "WONK" 1;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  line-height: normal;
+}
+
+.project-credits ul,
+.project-awards ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: "DM Sans:Regular", sans-serif;
+  font-variation-settings: "opsz" 14;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  line-height: normal;
+}
+
+@media (min-width: 901px) {
+  .project-story + .project-credits {
+    margin-top: 4.444vw;
+  }
+
+  .project-hero-image + .project-awards {
+    margin-top: 2.5vw;
+  }
+}
+
+.project-credits h2 {
+  font-size: min(2.083vw, 30px);
+}
+
+.project-credits ul {
+  margin-top: 1.667vw;
+  font-size: min(1.667vw, 24px);
+}
+
+.project-hero-image {
+  width: 100%;
+  aspect-ratio: 628 / 607;
+  overflow: hidden;
+}
+
+.project-hero-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.project-awards {
+  color: #f8e8cc;
+}
+
+.project-awards h2 {
+  font-size: min(1.667vw, 24px);
+}
+
+.project-awards ul {
+  display: grid;
+  grid-template-columns: 22.639vw 1fr;
+  row-gap: 0.625vw;
+  margin-top: 0.833vw;
+  font-size: min(1.25vw, 18px);
+}
+
+/* Cream media section: label above every video / image, even spacing */
+.project-media {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7.222vw;
+  padding: 7.222vw 0;
+  color: var(--ink);
+  background: var(--cream);
+}
+
+.media-block {
+  display: flex;
+  flex-direction: column;
+  gap: 2.222vw;
+  width: 73.472vw;
+}
+
+.media-label {
+  font-family: "DM Sans:Regular", sans-serif;
+  font-size: min(1.25vw, 18px);
+  font-variation-settings: "opsz" 14;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  line-height: normal;
+  text-transform: uppercase;
+}
+
+.media-block .featured-media {
+  width: 100%;
+  height: auto;
+  margin: 0;
+  aspect-ratio: 1058 / 595;
+}
+
+.media-block .campaign-posters {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0;
+}
+
+.media-block .featured-media .play-icon {
+  width: 7.431vw;
+  height: 7.431vw;
+}
+
+/* ---------- Tablet: one column ---------- */
+@media (max-width: 900px) {
+  .project-intro {
+    padding: 130px 8% 72px;
+  }
+
+  .project-intro .project-back {
+    margin-left: -4px;
+  }
+
+  .project-intro h1 {
+    margin-top: 56px;
+    font-size: 52px;
+  }
+
+  .project-columns,
+  .project-text,
+  .project-side {
+    display: contents;
+  }
+
+  .project-intro {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .project-story {
+    order: 1;
+    margin-top: 32px;
+    font-size: 20px;
+  }
+
+  .project-story p + p {
+    margin-top: 26px;
+  }
+
+  .project-hero-image {
+    order: 2;
+    margin-top: 48px;
+  }
+
+  .project-credits {
+    order: 3;
+    margin-top: 48px;
+  }
+
+  .project-awards {
+    order: 4;
+    margin-top: 40px;
+  }
+
+  .project-credits h2 {
+    font-size: 28px;
+  }
+
+  .project-credits ul {
+    margin-top: 12px;
+    font-size: 20px;
+  }
+
+  .project-awards h2 {
+    font-size: 22px;
+  }
+
+  .project-awards ul {
+    grid-template-columns: 1fr 1fr;
+    column-gap: 16px;
+    row-gap: 6px;
+    margin-top: 10px;
+    font-size: 16px;
+  }
+
+  .project-media {
+    gap: 64px;
+    padding: 72px 8%;
+  }
+
+  .media-block {
+    gap: 16px;
+    width: 100%;
+  }
+
+  .media-label {
+    font-size: 15px;
+  }
+
+  .media-block .featured-media .play-icon {
+    width: 82px;
+    height: 82px;
+  }
+}
+
+/* ---------- Mobile (Figma 390px frame) ---------- */
+@media (max-width: 620px) {
+  .project-page .site-header {
+    position: absolute;
+    padding: 24px;
+    font-size: 14px;
+    line-height: 18px;
+  }
+
+  .project-page .site-header nav {
+    display: flex;
+    gap: 16px;
+  }
+
+  .project-page .site-header nav a:first-child {
+    display: block;
+  }
+
+  .project-intro {
+    padding: 74px 24px 40px;
+  }
+
+  .project-intro .project-back {
+    gap: 14px;
+    margin-left: 3.5px;
+    font-size: 14.4px;
+  }
+
+  .project-intro .project-back img {
+    width: 28px;
+    height: 35px;
+  }
+
+  .project-intro h1 {
+    margin-top: 25px;
+    font-size: 40px;
+    line-height: 46px;
+  }
+
+  .project-story {
+    margin-top: 24px;
+    font-size: 16px;
+    line-height: 23px;
+  }
+
+  .project-story p + p {
+    margin-top: 23px;
+  }
+
+  .project-hero-image {
+    margin-top: 32px;
+    aspect-ratio: 342 / 332;
+  }
+
+  .project-credits {
+    margin-top: 32px;
+  }
+
+  .project-awards {
+    margin-top: 24px;
+  }
+
+  .project-credits h2 {
+    font-size: 22px;
+    line-height: 28px;
+  }
+
+  .project-credits ul {
+    margin-top: 8px;
+    font-size: 15px;
+    line-height: 22px;
+  }
+
+  .project-awards h2 {
+    font-size: 16px;
+    line-height: 22px;
+  }
+
+  .project-awards ul {
+    row-gap: 4px;
+    margin-top: 8px;
+    font-size: 12px;
+    line-height: 18px;
+  }
+
+  .project-media {
+    gap: 32px;
+    padding: 40px 24px;
+  }
+
+  .media-block {
+    gap: 12px;
+  }
+
+  .media-label {
+    font-size: 13px;
+    line-height: 18px;
+  }
+
+  .media-block .featured-media {
+    aspect-ratio: 342 / 192;
+  }
+
+  .media-block .featured-media .play-icon {
+    width: 48px;
+    height: 48px;
+  }
+
+  .project-media .project-back {
+    font-size: 15.3px;
+  }
+
+  .project-media .project-back img {
+    width: 29.75px;
+    height: 37.19px;
   }
 }
