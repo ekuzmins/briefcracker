@@ -58,12 +58,6 @@ collections:
         required: false
         hint: Optional. Used on the Works card and at the top of the project page (landscape works best). Without it, the card shows a plain panel and the story uses the full width.
 
-      - name: coverAlt
-        label: Main image description
-        widget: string
-        required: false
-        hint: A short description of the image for screen readers, e.g. "Boy holding a basketball on stage".
-
       - name: story
         label: Story
         widget: text
@@ -72,21 +66,9 @@ collections:
 
       - name: credits
         label: Credits
-        label_singular: Credit
-        widget: list
+        widget: text
         required: false
-        hint: Shown under the story as "Role - Name", e.g. "My role - Creative direction", "Agency - Magic", "Director - Name Surname". Add as many as you need.
-        summary: "{{fields.label}} - {{fields.name}}"
-        fields:
-          - name: label
-            label: Role
-            widget: string
-            required: false
-            hint: e.g. My role, Agency, Client, Director, Producer
-          - name: name
-            label: Name
-            widget: string
-
+        hint: "One credit per line, e.g. My role - Creative direction (Enter) Agency - Magic (Enter) Client - Dod 5. Leave empty to hide Credits."
       - name: awards
         label: Awards
         widget: text

@@ -299,7 +299,7 @@ function LandingPage({
               >
                 <div className={`project-image ${project.cover ? "" : "project-image-empty"}`}>
                   {project.cover ? (
-                    <img src={project.cover} alt={project.coverAlt ?? ""} loading="lazy" />
+                    <img src={project.cover} alt={project.coverAlt || project.title} loading="lazy" />
                   ) : (
                     <img className="project-image-star" src={`${assets}/1d81a.svg`} alt="" />
                   )}
@@ -472,9 +472,7 @@ function ProjectPage({
                 <h2>Credits:</h2>
                 <ul>
                   {credits.map((credit, index) => (
-                    <li key={index}>
-                      {credit.label ? `${credit.label} - ${credit.name}` : credit.name}
-                    </li>
+                    <li key={index}>{credit}</li>
                   ))}
                 </ul>
               </div>
@@ -484,7 +482,7 @@ function ProjectPage({
           <div className="project-side">
             {project.cover && (
               <div className="project-hero-image" data-reveal="media" data-reveal-delay="160">
-                <img src={project.cover} alt={project.coverAlt ?? ""} />
+                <img src={project.cover} alt={project.coverAlt || project.title} />
               </div>
             )}
             {awards.length > 0 && (

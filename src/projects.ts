@@ -29,7 +29,8 @@ export type Project = {
   cover?: string;
   coverAlt?: string;
   story?: string;
-  credits?: CreditItem[];
+  /** One credit per line, e.g. "My role - Creative direction" (older projects: a list) */
+  credits?: string | CreditItem[];
   media?: MediaEntry[];
   role?: string;
   client?: string;
@@ -97,9 +98,10 @@ export function lines(text?: string): string[] {
     .filter(Boolean);
 }
 
-/** Credits list; older projects with separate role/client/agency fields still work. */
-export function projectCredits(project: Project): CreditItem[] {
+/** Credit lines. Older projects (credit list, or role/client/agency fields) still work. */
+export function projectCredits(project: Project): string[] {
   const tidy = (value?: string) => (value ?? "").replace(/\s+/g, " ").trim();
+  if (typeof project.credits === "string") return lines(project.credits);
   const list = project.credits?.length
     ? project.credits
     : [
@@ -108,8 +110,8 @@ export function projectCredits(project: Project): CreditItem[] {
         { label: "Client", name: project.client ?? "" },
       ];
   return list
-    .map((credit) => ({ label: tidy(credit?.label), name: tidy(credit?.name) }))
-    .filter((credit) => credit.name);
+    .filter((credit) => tidy(credit?.name))
+    .map((credit) => (tidy(credit.label) ? `${tidy(credit.label)} - ${tidy(credit.name)}` : tidy(credit.name)));
 }
 
 function toItem(entry: MediaEntry | undefined): MediaItem | null {
