@@ -1,4 +1,4 @@
-import { type PointerEvent as ReactPointerEvent, type SyntheticEvent, useEffect, useRef, useState } from "react";
+import { type SyntheticEvent, useEffect, useRef, useState } from "react";
 import {
   type MediaItem,
   type Project,
@@ -37,33 +37,123 @@ function scrollToSection(event: { preventDefault: () => void }, id: string) {
   });
 }
 
-function bendHeroImage(event: ReactPointerEvent<HTMLElement>) {
-  if (!window.matchMedia("(hover: hover) and (pointer: fine) and (min-width: 621px)").matches) {
-    return;
-  }
+/**
+ * Hero nutcracker turns towards the mouse: a sequence of frames from two short
+ * turntable videos (24 frames to each side), drawn on a canvas over the photo.
+ * Desktop with a mouse only; frames load in the background after the page.
+ */
+const TURN_STEPS = 24;
+const TURN_FRAMES = [
+  ...Array.from({ length: TURN_STEPS }, (_, i) => `l${String(TURN_STEPS - i).padStart(2, "0")}`),
+  "f00",
+  ...Array.from({ length: TURN_STEPS }, (_, i) => `r${String(i + 1).padStart(2, "0")}`),
+].map((name) => `${assets}/hero-turn/${name}.webp`);
+// frames are a centre crop (1244px wide) of the 1660 x 1244 video
+const TURN_FULL_W = 1660;
+const TURN_CROP_X = 208;
+const TURN_SIZE = 1244;
 
-  const hero = event.currentTarget;
-  const image = hero.querySelector(".hero-image") ?? hero;
-  const bounds = image.getBoundingClientRect();
-  const clamp = (value: number) => Math.max(0, Math.min(1, value));
-  // 0..1 across the photo (the text side counts as the photo's left edge)
-  const x = clamp((event.clientX - bounds.left) / bounds.width);
-  const y = clamp((event.clientY - bounds.top) / bounds.height);
+function useHeroTurn(heroRef: { current: HTMLElement | null }) {
+  useEffect(() => {
+    const hero = heroRef.current;
+    const box = hero?.querySelector(".hero-image") as HTMLElement | null;
+    const canvas = hero?.querySelector(".hero-turn") as HTMLCanvasElement | null;
+    if (!hero || !box || !canvas || prefersReducedMotion()) return;
+    if (!window.matchMedia("(hover: hover) and (pointer: fine) and (min-width: 621px)").matches) return;
 
-  hero.style.setProperty("--hero-shift-x", `${(x - 0.5) * 20}px`);
-  hero.style.setProperty("--hero-shift-y", `${(y - 0.5) * 14}px`);
-  hero.style.setProperty("--hero-rotate-x", `${(0.5 - y) * 10}deg`);
-  hero.style.setProperty("--hero-rotate-y", `${(x - 0.5) * 15}deg`);
-  hero.style.setProperty("--hero-follow-duration", "420ms");
-}
+    const context = canvas.getContext("2d");
+    if (!context) return;
+    let frames: HTMLImageElement[] = [];
+    let ready = false;
+    let cancelled = false;
+    let target = 0;
+    let current = 0;
+    let animation = 0;
 
-function resetHeroImage(event: ReactPointerEvent<HTMLElement>) {
-  const hero = event.currentTarget;
-  hero.style.setProperty("--hero-shift-x", "0px");
-  hero.style.setProperty("--hero-shift-y", "0px");
-  hero.style.setProperty("--hero-rotate-x", "0deg");
-  hero.style.setProperty("--hero-rotate-y", "0deg");
-  hero.style.setProperty("--hero-follow-duration", "900ms");
+    const draw = () => {
+      const width = box.clientWidth;
+      const height = box.clientHeight;
+      const ratio = Math.min(window.devicePixelRatio || 1, 2);
+      if (canvas.width !== Math.round(width * ratio) || canvas.height !== Math.round(height * ratio)) {
+        canvas.width = Math.round(width * ratio);
+        canvas.height = Math.round(height * ratio);
+      }
+      // same framing as the photo (cover, centred, top aligned)
+      // (on very wide windows the photo underneath shows at the far edges: plain wall and floor)
+      const scale = Math.max(width / TURN_FULL_W, height / TURN_SIZE);
+      const x = (width - TURN_FULL_W * scale) / 2 + TURN_CROP_X * scale;
+      const size = TURN_SIZE * scale;
+      const position = current + TURN_STEPS;
+      const index = Math.max(0, Math.min(frames.length - 1, Math.floor(position)));
+      const next = Math.min(frames.length - 1, index + 1);
+      const blend = position - index;
+      context.setTransform(ratio, 0, 0, ratio, 0, 0);
+      context.clearRect(0, 0, width, height);
+      context.globalAlpha = 1;
+      context.drawImage(frames[index], x, 0, size, size);
+      if (blend > 0.01 && next !== index) {
+        context.globalAlpha = blend;
+        context.drawImage(frames[next], x, 0, size, size);
+      }
+    };
+
+    const tick = () => {
+      current += (target - current) * 0.1;
+      if (Math.abs(target - current) < 0.01) current = target;
+      draw();
+      animation = current === target ? 0 : requestAnimationFrame(tick);
+    };
+    const start = () => {
+      if (ready && !animation) animation = requestAnimationFrame(tick);
+    };
+
+    const onMove = (event: PointerEvent) => {
+      const bounds = box.getBoundingClientRect();
+      const centre = bounds.left + bounds.width / 2;
+      const amount = (event.clientX - centre) / (bounds.width / 2);
+      target = Math.max(-1, Math.min(1, amount)) * TURN_STEPS;
+      start();
+    };
+    const onLeave = () => {
+      target = 0;
+      start();
+    };
+    const onResize = () => ready && draw();
+
+    const load = () => {
+      frames = TURN_FRAMES.map((src) => {
+        const image = new Image();
+        image.decoding = "async";
+        image.src = src;
+        return image;
+      });
+      Promise.all(frames.map((image) => image.decode()))
+        .then(() => {
+          if (cancelled) return;
+          ready = true;
+          draw();
+          box.classList.add("is-turning");
+          start();
+        })
+        .catch(() => {
+          /* frames failed to load: keep the normal photo */
+        });
+    };
+    const timer = window.setTimeout(load, 800);
+
+    hero.addEventListener("pointermove", onMove);
+    hero.addEventListener("pointerleave", onLeave);
+    window.addEventListener("resize", onResize);
+    return () => {
+      cancelled = true;
+      window.clearTimeout(timer);
+      cancelAnimationFrame(animation);
+      hero.removeEventListener("pointermove", onMove);
+      hero.removeEventListener("pointerleave", onLeave);
+      window.removeEventListener("resize", onResize);
+      box.classList.remove("is-turning");
+    };
+  }, [heroRef]);
 }
 
 function Star({ className, muted = false }: { className: string; muted?: boolean }) {
@@ -165,14 +255,12 @@ function LandingPage({
   openProject: (slug: string) => void;
   goHome: () => void;
 }) {
+  const heroRef = useRef<HTMLElement | null>(null);
+  useHeroTurn(heroRef);
+
   return (
     <main>
-      <section
-        className="hero"
-        aria-labelledby="page-title"
-        onPointerMove={bendHeroImage}
-        onPointerLeave={resetHeroImage}
-      >
+      <section className="hero" aria-labelledby="page-title" ref={heroRef}>
         <header className="site-header" data-reveal="text">
           <a
             className="brand"
@@ -239,6 +327,7 @@ function LandingPage({
         </div>
 
         <div className="hero-image">
+          <canvas className="hero-turn" aria-hidden="true" />
           <picture>
             <source srcSet={`${assets}/179aa.webp`} type="image/webp" />
             <img
