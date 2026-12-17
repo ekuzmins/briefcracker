@@ -98,7 +98,7 @@ function useHeroTurn(heroRef: { current: HTMLElement | null }) {
     };
 
     const tick = () => {
-      current += (target - current) * 0.1;
+      current += (target - current) * 0.05;
       if (Math.abs(target - current) < 0.01) current = target;
       draw();
       animation = current === target ? 0 : requestAnimationFrame(tick);
