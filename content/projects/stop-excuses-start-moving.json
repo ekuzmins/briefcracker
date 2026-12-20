@@ -10,13 +10,13 @@
   "media": [
     {
       "type": "video",
-      "label": "Case film",
+      "label": "",
       "url": "https://www.youtube.com/watch?v=JYC6IRUwubU",
       "poster": "/uploads/stop-excuses-video-poster.jpg"
     },
     {
       "type": "video",
-      "label": "",
+      "label": "CASE FILM",
       "url": "https://www.youtube.com/watch?v=VkPizuCoqwE",
       "poster": "/uploads/Screenshot 2026-12-11 at 18.05.07.png"
     },
