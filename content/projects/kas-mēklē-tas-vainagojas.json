@@ -13,6 +13,18 @@
       "label": "CASE FILM",
       "url": "https://www.youtube.com/watch?v=32vhlnZ3DVo",
       "poster": ""
+    },
+    {
+      "type": "image",
+      "label": "CAMPAIGN VISUALS",
+      "image": "/uploads/Pļava 1.jpg",
+      "alt": ""
+    },
+    {
+      "type": "image",
+      "label": "ONLINE",
+      "image": "/uploads/Pļava 2.jpg",
+      "alt": ""
     }
   ]
 }
