@@ -2061,13 +2061,16 @@ html:not(.fonts-ready) .hero-logo h1 > span {
   }
 }
 
+/* Credits: same sizes as Awards */
 .project-credits h2 {
-  font-size: min(2.083vw, 30px);
+  font-size: min(1.667vw, 24px);
 }
 
 .project-credits ul {
-  margin-top: 1.667vw;
-  font-size: min(1.667vw, 24px);
+  display: grid;
+  row-gap: 0.625vw;
+  margin-top: 0.833vw;
+  font-size: min(1.25vw, 18px);
 }
 
 .project-hero-image {
@@ -2198,12 +2201,13 @@ html:not(.fonts-ready) .hero-logo h1 > span {
   }
 
   .project-credits h2 {
-    font-size: 28px;
+    font-size: 22px;
   }
 
   .project-credits ul {
-    margin-top: 12px;
-    font-size: 20px;
+    row-gap: 6px;
+    margin-top: 10px;
+    font-size: 16px;
   }
 
   .project-awards h2 {
@@ -2301,14 +2305,15 @@ html:not(.fonts-ready) .hero-logo h1 > span {
   }
 
   .project-credits h2 {
-    font-size: 22px;
-    line-height: 28px;
+    font-size: 16px;
+    line-height: 22px;
   }
 
   .project-credits ul {
+    row-gap: 4px;
     margin-top: 8px;
-    font-size: 15px;
-    line-height: 22px;
+    font-size: 12px;
+    line-height: 18px;
   }
 
   .project-awards h2 {
