@@ -165,15 +165,16 @@ function useHeroTurn(heroRef: { current: HTMLElement | null }) {
     };
     const timer = window.setTimeout(load, 800);
 
-    hero.addEventListener("pointermove", onMove);
-    hero.addEventListener("pointerleave", onLeave);
+    // Only the picture itself reacts; leaving it turns the figure back to face you
+    box.addEventListener("pointermove", onMove);
+    box.addEventListener("pointerleave", onLeave);
     window.addEventListener("resize", onResize);
     return () => {
       cancelled = true;
       window.clearTimeout(timer);
       cancelAnimationFrame(animation);
-      hero.removeEventListener("pointermove", onMove);
-      hero.removeEventListener("pointerleave", onLeave);
+      box.removeEventListener("pointermove", onMove);
+      box.removeEventListener("pointerleave", onLeave);
       window.removeEventListener("resize", onResize);
       box.classList.remove("is-turning");
     };
