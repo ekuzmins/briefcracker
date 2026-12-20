@@ -498,11 +498,7 @@ html:not(.fonts-ready) .hero-logo h1 > span {
   pointer-events: none;
 }
 
-@media (max-width: 620px) {
-  .hero-turn {
-    display: none;
-  }
-}
+
 
 .about {
   display: grid;

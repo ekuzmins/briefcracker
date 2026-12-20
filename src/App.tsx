@@ -50,6 +50,11 @@ const TURN_FRAMES = [
   "f00",
   ...Array.from({ length: TURN_STEPS }, (_, i) => `r${String(i + 1).padStart(2, "0")}`),
 ].map((name) => `${assets}/hero-turn/${name}.webp`);
+// Phones / touch screens: lighter frames, left turn only (turns as you scroll down)
+const TURN_FRAMES_SCROLL = [
+  ...Array.from({ length: TURN_STEPS }, (_, i) => `l${String(TURN_STEPS - i).padStart(2, "0")}`),
+  "f00",
+].map((name) => `${assets}/hero-turn/m/${name}.webp`);
 // frames are a centre crop (1244px wide) of the 1660 x 1244 video
 const TURN_FULL_W = 1660;
 const TURN_CROP_X = 208;
@@ -60,8 +65,10 @@ function useHeroTurn(heroRef: { current: HTMLElement | null }) {
     const hero = heroRef.current;
     const box = hero?.querySelector(".hero-image") as HTMLElement | null;
     const canvas = hero?.querySelector(".hero-turn") as HTMLCanvasElement | null;
-    if (!hero || !box || !canvas || prefersReducedMotion()) return;
-    if (!window.matchMedia("(hover: hover) and (pointer: fine) and (min-width: 621px)").matches) return;
+    const photo = box?.querySelector("img") as HTMLImageElement | null;
+    if (!hero || !box || !canvas || !photo || prefersReducedMotion()) return;
+    // Mouse: turns towards the pointer. Touch screens: turns left as you scroll down.
+    const mouseMode = window.matchMedia("(hover: hover) and (pointer: fine) and (min-width: 621px)").matches;
 
     const context = canvas.getContext("2d");
     if (!context) return;
@@ -82,10 +89,18 @@ function useHeroTurn(heroRef: { current: HTMLElement | null }) {
         canvas.width = Math.round(width * ratio);
         canvas.height = Math.round(height * ratio);
       }
-      // same framing as the photo (cover, centred, top aligned)
+      // same framing as the photo element (object-fit: cover + its object-position)
       // (on very wide windows the photo underneath shows at the far edges: plain wall and floor)
-      const scale = Math.max(width / TURN_FULL_W, height / TURN_SIZE);
-      const x = (width - TURN_FULL_W * scale) / 2 + TURN_CROP_X * scale;
+      const boxRect = box.getBoundingClientRect();
+      const photoRect = photo.getBoundingClientRect();
+      const [posX, posY] = getComputedStyle(photo)
+        .objectPosition.split(" ")
+        .map((value) => (value.endsWith("%") ? parseFloat(value) / 100 : 0.5));
+      const scale = Math.max(photoRect.width / TURN_FULL_W, photoRect.height / TURN_SIZE);
+      const left = photoRect.left - boxRect.left + (photoRect.width - TURN_FULL_W * scale) * (posX ?? 0.5);
+      const top = photoRect.top - boxRect.top + (photoRect.height - TURN_SIZE * scale) * (posY ?? 0);
+      const x = left + TURN_CROP_X * scale;
+      const y = top;
       const size = TURN_SIZE * scale;
       const position = current + TURN_STEPS;
       const index = Math.max(0, Math.min(frames.length - 1, Math.floor(position)));
@@ -94,10 +109,10 @@ function useHeroTurn(heroRef: { current: HTMLElement | null }) {
       context.setTransform(ratio, 0, 0, ratio, 0, 0);
       context.clearRect(0, 0, width, height);
       context.globalAlpha = 1;
-      context.drawImage(frames[index], x, 0, size, size);
+      context.drawImage(frames[index], x, y, size, size);
       if (blend > 0.01 && next !== index) {
         context.globalAlpha = blend;
-        context.drawImage(frames[next], x, 0, size, size);
+        context.drawImage(frames[next], x, y, size, size);
       }
     };
 
@@ -107,8 +122,8 @@ function useHeroTurn(heroRef: { current: HTMLElement | null }) {
       const steps = lastTime ? Math.min(6, Math.max(1, Math.round((time - lastTime) / (1000 / 60)))) : 1;
       lastTime = time;
       for (let i = 0; i < steps; i++) {
-        velocity += (target - current) * 0.005;
-        velocity *= 0.86;
+        velocity += (target - current) * (mouseMode ? 0.005 : 0.014);
+        velocity *= mouseMode ? 0.86 : 0.77;
         current += velocity;
       }
       if (Math.abs(target - current) < 0.02 && Math.abs(velocity) < 0.005) {
@@ -143,10 +158,16 @@ function useHeroTurn(heroRef: { current: HTMLElement | null }) {
     const fade = () => {
       canvas.style.opacity = String(Math.min(1, Math.abs(current) / 1.5));
     };
+    const onScroll = () => {
+      const end = box.offsetTop + box.offsetHeight;
+      const progress = Math.max(0, Math.min(1, window.scrollY / Math.max(1, end)));
+      target = -progress * TURN_STEPS;
+      start();
+    };
     const onResize = () => ready && draw();
 
     const load = () => {
-      frames = TURN_FRAMES.map((src) => {
+      frames = (mouseMode ? TURN_FRAMES : TURN_FRAMES_SCROLL).map((src) => {
         const image = new Image();
         image.decoding = "async";
         image.src = src;
@@ -159,6 +180,7 @@ function useHeroTurn(heroRef: { current: HTMLElement | null }) {
           draw();
           fade();
           box.classList.add("is-turning");
+          if (!mouseMode) onScroll();
           start();
         })
         .catch(() => {
@@ -167,9 +189,13 @@ function useHeroTurn(heroRef: { current: HTMLElement | null }) {
     };
     const timer = window.setTimeout(load, 800);
 
-    // Only the picture itself reacts; leaving it turns the figure back to face you
-    box.addEventListener("pointermove", onMove);
-    box.addEventListener("pointerleave", onLeave);
+    if (mouseMode) {
+      // Only the picture itself reacts; leaving it turns the figure back to face you
+      box.addEventListener("pointermove", onMove);
+      box.addEventListener("pointerleave", onLeave);
+    } else {
+      window.addEventListener("scroll", onScroll, { passive: true });
+    }
     window.addEventListener("resize", onResize);
     return () => {
       cancelled = true;
@@ -177,6 +203,7 @@ function useHeroTurn(heroRef: { current: HTMLElement | null }) {
       cancelAnimationFrame(animation);
       box.removeEventListener("pointermove", onMove);
       box.removeEventListener("pointerleave", onLeave);
+      window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onResize);
       box.classList.remove("is-turning");
     };
