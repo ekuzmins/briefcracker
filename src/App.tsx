@@ -263,7 +263,7 @@ function SiteFooter({ id, project = false }: { id: string; project?: boolean }) 
           <ContactLinks />
           <img
             className="contact-photo"
-            src={`${assets}/779ba.png`}
+            src={`${assets}/klinta-portrait.webp`}
             alt="Klinta Verbele"
             data-reveal="media"
             data-reveal-delay="180"
