@@ -5,8 +5,8 @@ backend:
   repo: ekuzmins/briefcracker
   branch: main
 
-site_url: https://briefcracker.netlify.app
-display_url: https://briefcracker.netlify.app
+site_url: https://briefcracker.com
+display_url: https://briefcracker.com
 
 # Uploaded images are stored in the repository and served from /uploads
 media_folder: public/uploads
