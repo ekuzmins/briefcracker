@@ -1,5 +1,5 @@
 {
-  "title": "Get Rid of the Energy Vampires!",
+  "title": "Get Rid of the Energy Vampires",
   "pageTitle": "Energy Vampires",
   "order": 2,
   "draft": false,
@@ -23,13 +23,13 @@
     {
       "type": "image",
       "label": "",
-      "image": "/uploads/Slide 16_9 - 5.jpg",
+      "image": "/uploads/Launch.jpg",
       "alt": ""
     },
     {
       "type": "image",
       "label": "NEW TARIFFS",
-      "image": "/uploads/Slide 16_9 - 6.jpg",
+      "image": "/uploads/Tariffs.jpg",
       "alt": ""
     }
   ]
