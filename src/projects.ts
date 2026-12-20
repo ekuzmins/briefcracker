@@ -162,3 +162,24 @@ export function projectMedia(project: Project): MediaBlock[] {
   }
   return blocks;
 }
+
+/**
+ * Light, web-sized version of an image uploaded through the admin
+ * (made at publish time by scripts/optimize-images.mjs). Other images are left as they are.
+ */
+export function webImage(src?: string): string | undefined {
+  if (!src) return src;
+  if (!src.startsWith("/uploads/") || src.startsWith("/uploads/_web/")) return src;
+  if (!/\.(png|jpe?g|webp)$/i.test(src)) return src;
+  return encodeURI(`/uploads/_web/${src.slice("/uploads/".length)}.webp`);
+}
+
+/** If the light copy is missing (e.g. while developing), fall back to the original upload. */
+export function fallbackToOriginal(original?: string) {
+  return (event: { currentTarget: HTMLImageElement }) => {
+    const image = event.currentTarget;
+    if (!original || image.dataset.fallback === "1") return;
+    image.dataset.fallback = "1";
+    image.src = original;
+  };
+}

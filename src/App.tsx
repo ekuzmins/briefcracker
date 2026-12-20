@@ -8,6 +8,8 @@ import {
   projectCredits,
   projectMedia,
   projects,
+  fallbackToOriginal,
+  webImage,
 } from "./projects";
 
 const assets = "/assets";
@@ -413,7 +415,12 @@ function LandingPage({
               >
                 <div className={`project-image ${project.cover ? "" : "project-image-empty"}`}>
                   {project.cover ? (
-                    <img src={project.cover} alt={project.coverAlt || project.title} loading="lazy" />
+                    <img
+                      src={webImage(project.cover)}
+                      alt={project.coverAlt || project.title}
+                      loading="lazy"
+                      onError={fallbackToOriginal(project.cover)}
+                    />
                   ) : (
                     <img className="project-image-star" src={`${assets}/1d81a.svg`} alt="" />
                   )}
@@ -464,11 +471,13 @@ function ProjectVideo({
   const [loaded, setLoaded] = useState(false);
   // No preview image chosen -> use the video's own YouTube thumbnail
   const [still, setStill] = useState(
-    poster || `https://i.ytimg.com/vi/${videoId}/maxresdefault.jpg`,
+    webImage(poster) || `https://i.ytimg.com/vi/${videoId}/maxresdefault.jpg`,
   );
   const fallBack = () => {
+    const original = poster;
     const small = `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`;
-    if (still !== small) setStill(small);
+    if (original && still !== original && still === webImage(original)) setStill(original);
+    else if (still !== small) setStill(small);
   };
   // YouTube answers a missing HD thumbnail with a tiny grey 120px image
   const checkSize = (event: SyntheticEvent<HTMLImageElement>) => {
@@ -511,7 +520,8 @@ function ProjectMediaItem({ item, title }: { item: MediaItem; title: string }) {
   return (
     <img
       className="campaign-posters"
-      src={item.src}
+      src={webImage(item.src)}
+      onError={fallbackToOriginal(item.src)}
       alt={item.alt ?? ""}
       loading="lazy"
       data-reveal="media"
@@ -596,7 +606,11 @@ function ProjectPage({
           <div className="project-side">
             {project.cover && (
               <div className="project-hero-image" data-reveal="media" data-reveal-delay="160">
-                <img src={project.cover} alt={project.coverAlt || project.title} />
+                <img
+                  src={webImage(project.cover)}
+                  alt={project.coverAlt || project.title}
+                  onError={fallbackToOriginal(project.cover)}
+                />
               </div>
             )}
             {awards.length > 0 && (
