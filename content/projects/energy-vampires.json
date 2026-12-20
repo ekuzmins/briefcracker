@@ -1,5 +1,5 @@
 {
-  "title": "Energy Vampires",
+  "title": "Get Rid of the Energy Vampires!",
   "pageTitle": "Energy Vampires",
   "order": 2,
   "draft": false,
@@ -13,6 +13,24 @@
       "label": "CASE FILM",
       "url": "https://www.youtube.com/watch?v=pe_JZFimcxw",
       "poster": "/uploads/Screenshot 2026-12-18 at 12.40.59.png"
+    },
+    {
+      "type": "image",
+      "label": "",
+      "image": "/uploads/Slide 16_9 - 7.jpg",
+      "alt": ""
+    },
+    {
+      "type": "image",
+      "label": "",
+      "image": "/uploads/Slide 16_9 - 5.jpg",
+      "alt": ""
+    },
+    {
+      "type": "image",
+      "label": "NEW TARIFFS",
+      "image": "/uploads/Slide 16_9 - 6.jpg",
+      "alt": ""
     }
   ]
 }
