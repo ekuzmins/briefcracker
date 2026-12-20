@@ -211,11 +211,8 @@ function FooterWordmark() {
 function ContactLinks() {
   return (
     <div className="contact-links" data-reveal="text" data-reveal-delay="120">
-      <a href="https://www.linkedin.com" target="_blank" rel="noreferrer">
+      <a href="https://www.linkedin.com/in/klinta-verbele-41279a3a/" target="_blank" rel="noreferrer">
         LinkedIn
-      </a>
-      <a href="https://www.whatsapp.com/" target="_blank" rel="noreferrer">
-        WhatsApp
       </a>
       <a href="mailto:klintaverbele@gmail.com">klintaverbele@gmail.com</a>
     </div>
