@@ -1,0 +1,36 @@
+{
+  "title": "Cherry Deals",
+  "pageTitle": "Cherry Deals",
+  "order": 4,
+  "draft": false,
+  "cover": "/uploads/aa.jpg",
+  "story": "Cherries are the legends of Latvia’s national airline, airBaltic. As soon as these little pranksters go on air, everyone knows a Cherry Deals sale is about to take off.\n\nI had the chance to get up to some creative mischief with animation studio Panic and reveal the juicy personalities of these rascals in a catchy video series. Sweet, isn’t it?\n\nSit back, relax and follow the adventures of Cherry Deals!",
+  "credits": "Creative Director and Copywriter: Klinta Verbele\nAnimation Studio: Panic\nClient: airBaltic\nArt Director: Gints Gūtmanis\nExecutive Producers: Laura Zavodska, Elīna Alaine",
+  "awards": "",
+  "media": [
+    {
+      "type": "video",
+      "label": "",
+      "url": "https://youtu.be/vj-EOoWYy6U",
+      "poster": ""
+    },
+    {
+      "type": "video",
+      "label": "",
+      "url": "https://youtu.be/pG7SiJDtvkI",
+      "poster": ""
+    },
+    {
+      "type": "video",
+      "label": "",
+      "url": "https://youtu.be/_RNxTuZ3LqQ",
+      "poster": ""
+    },
+    {
+      "type": "video",
+      "label": "",
+      "url": "https://youtu.be/_aovb5_6oLE",
+      "poster": ""
+    }
+  ]
+}

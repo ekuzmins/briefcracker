@@ -2,7 +2,17 @@
   "title": "Energy Vampires",
   "pageTitle": "Energy Vampires",
   "order": 2,
-  "cover": "/uploads/stop-excuses-main.jpg",
+  "draft": false,
+  "cover": "/uploads/energy-vampire-thumbnail.jpg",
   "story": "Placeholder text – replace this with the Energy Vampires project story in the admin panel.",
-  "awards": ""
+  "credits": "Agency: MAGIC\nClient: Ignitis Latvia\nCreative Director: Klinta Verbele\nCopywriter: Klinta Verbele, Reinis Piziks\nArt Director: Harijs Grundmanis",
+  "awards": "KIAF – Silver\nEliq – Best switching campaign",
+  "media": [
+    {
+      "type": "video",
+      "label": "CASE FILM",
+      "url": "https://www.youtube.com/watch?v=pe_JZFimcxw",
+      "poster": "/uploads/Screenshot 2026-12-18 at 12.40.59.png"
+    }
+  ]
 }
