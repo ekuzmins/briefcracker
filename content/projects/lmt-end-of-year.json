@@ -1,0 +1,30 @@
+{
+  "title": "LMT End of Year",
+  "pageTitle": "LMT End of Year",
+  "order": 5,
+  "draft": false,
+  "cover": "/uploads/lmt-2025.jpg",
+  "story": "LMT, as Latvia’s national and leading telco and tech company, supports local crafts, artists, people and values. At the end of every year, LMT finds a way to inspire our nation to be more connected, fearless and proud of its accomplishments, both on a personal and collective level.\n\nAfter getting to work on this inspiring end-of-year campaign three years in a row, I definitely feel like I’ve taken on some of these characteristics, too. I’m grateful and proud to have met and worked with all the talented people, both in front of the camera and behind the scenes, to create bold, empowering and inspiring campaigns with one of the most beloved brands in Latvia.",
+  "credits": "Agency: Magic\nClient: LMT\nCreative Director and Copywriter: Klinta Verbele\nArt Director: Harijs Grundmanis",
+  "awards": "",
+  "media": [
+    {
+      "type": "video",
+      "label": "2025 | INSTRUMENTS OF WINTER",
+      "url": "https://youtu.be/fCg6_YwXBz4",
+      "poster": "/uploads/Screenshot 2026-12-20 at 22.07.37.png"
+    },
+    {
+      "type": "video",
+      "label": "2024 | WE'RE GREAT",
+      "url": "https://www.youtube.com/watch?v=FOC3cSg3dZ4",
+      "poster": "/uploads/Screenshot 2026-12-20 at 22.12.45.png"
+    },
+    {
+      "type": "video",
+      "label": "2025 | NOTHING STARTS UNTIL YOU START",
+      "url": "https://youtu.be/Pdc_UqbAnBU",
+      "poster": "/uploads/lmt-2025.jpg"
+    }
+  ]
+}
