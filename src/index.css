@@ -1906,52 +1906,53 @@ html:not(.fonts-ready) .hero-logo h1 > span {
 
 /* ---------- About nutcracker: jaw chomps the paper after rising ---------- */
 
+/* 3 bites (1.2 s), then a 2 s rest; repeats */
 @keyframes about-chomp {
   0.00% {
     translate: 0 0.000%;
     animation-timing-function: cubic-bezier(0.22,1,0.36,1);
   }
-  8.33% {
+  3.12% {
     translate: 0 -1.389%;
     animation-timing-function: linear;
   }
-  11.11% {
+  4.17% {
     translate: 0 -1.389%;
     animation-timing-function: ease-in-out;
   }
-  27.78% {
+  10.42% {
     translate: 0 0.000%;
     animation-timing-function: linear;
   }
-  33.33% {
+  12.50% {
     translate: 0 0.000%;
     animation-timing-function: cubic-bezier(0.22,1,0.36,1);
   }
-  41.67% {
+  15.62% {
     translate: 0 -1.389%;
     animation-timing-function: linear;
   }
-  44.44% {
+  16.67% {
     translate: 0 -1.389%;
     animation-timing-function: ease-in-out;
   }
-  61.11% {
+  22.92% {
     translate: 0 0.000%;
     animation-timing-function: linear;
   }
-  66.67% {
+  25.00% {
     translate: 0 0.000%;
     animation-timing-function: cubic-bezier(0.22,1,0.36,1);
   }
-  75.00% {
+  28.12% {
     translate: 0 -1.042%;
     animation-timing-function: linear;
   }
-  77.78% {
+  29.17% {
     translate: 0 -1.042%;
     animation-timing-function: ease-in-out;
   }
-  94.44% {
+  35.42% {
     translate: 0 0.000%;
     animation-timing-function: linear;
   }
@@ -1961,7 +1962,7 @@ html:not(.fonts-ready) .hero-logo h1 > span {
 }
 
 .about-character[data-reveal="peek"].is-visible .about-jaw {
-  animation: about-chomp 1200ms 1250ms both;
+  animation: about-chomp 3200ms 1250ms infinite both;
 }
 
 @media (prefers-reduced-motion: reduce) {
