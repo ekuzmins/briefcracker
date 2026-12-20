@@ -496,7 +496,7 @@ function ProjectVideo({
           onClick={() => setPlaying(true)}
         >
           <img className="video-poster" src={still} alt="" loading="lazy" onError={fallBack} onLoad={checkSize} />
-          <img className="play-icon" src={`${assets}/6f718.svg`} width="107" height="107" alt="" />
+          <img className="play-icon" src={`${assets}/play-dark.svg`} width="107" height="107" alt="" />
         </button>
       )}
     </div>

@@ -2355,13 +2355,13 @@ html:not(.fonts-ready) .hero-logo h1 > span {
   }
 }
 
-/* ---------- Media "Two in a row" ---------- */
+/* ---------- Media "Two in a row" (Figma: 2 x 517px, 24px gap; mobile 264px stacked) ---------- */
 
 .media-pair {
   display: grid;
   grid-template-columns: 1fr 1fr;
   align-items: start;
-  gap: 2.222vw;
+  gap: 1.667vw;
 }
 
 .media-item {
@@ -2371,9 +2371,13 @@ html:not(.fonts-ready) .hero-logo h1 > span {
   min-width: 0;
 }
 
+.media-pair .featured-media {
+  aspect-ratio: 517 / 291;
+}
+
 .media-pair .featured-media .play-icon {
-  width: 5vw;
-  height: 5vw;
+  width: 4.444vw;
+  height: 4.444vw;
 }
 
 @media (max-width: 900px) {
@@ -2383,24 +2387,30 @@ html:not(.fonts-ready) .hero-logo h1 > span {
   }
 
   .media-pair .featured-media .play-icon {
-    width: 56px;
-    height: 56px;
+    width: 52px;
+    height: 52px;
   }
 }
 
 @media (max-width: 620px) {
-  /* On phones the two items stack */
+  /* On phones the two items stack, a bit smaller and centred */
   .media-pair {
     grid-template-columns: 1fr;
-    gap: 24px;
-  }
-
-  .media-item {
+    justify-items: center;
     gap: 12px;
   }
 
+  .media-item {
+    width: 77.2%;
+    gap: 12px;
+  }
+
+  .media-pair .featured-media {
+    aspect-ratio: 264 / 149;
+  }
+
   .media-pair .featured-media .play-icon {
-    width: 48px;
-    height: 48px;
+    width: 44px;
+    height: 44px;
   }
 }
