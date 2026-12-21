@@ -729,7 +729,8 @@ html:not(.fonts-ready) .hero-logo h1 > span {
   line-height: normal;
 }
 
-.contact-links a {
+.contact-links a,
+.contact-links .contact-email {
   font-family: "Fraunces:Light", serif;
   font-size: 24px;
   font-variation-settings:
@@ -1063,7 +1064,8 @@ html:not(.fonts-ready) .hero-logo h1 > span {
     gap: 0.417vw;
   }
 
-  .contact-links a {
+  .contact-links a,
+  .contact-links .contact-email {
     font-size: 1.667vw;
   }
 
@@ -1277,7 +1279,8 @@ html:not(.fonts-ready) .hero-logo h1 > span {
     gap: 0;
   }
 
-  .contact-links a {
+  .contact-links a,
+  .contact-links .contact-email {
     font-size: 18px;
     line-height: 30px;
   }
@@ -1395,7 +1398,9 @@ html:not(.fonts-ready) .hero-logo h1 > span {
   }
 
   .contacts .contact-links a,
-  .project-footer .contact-links a {
+  .contacts .contact-links .contact-email,
+  .project-footer .contact-links a,
+  .project-footer .contact-links .contact-email {
     font-size: 18px;
     line-height: 30px;
   }
@@ -1711,7 +1716,8 @@ html:not(.fonts-ready) .hero-logo h1 > span {
     gap: 8px;
   }
 
-  .site-footer .contact-links a {
+  .site-footer .contact-links a,
+  .site-footer .contact-links .contact-email {
     font-size: 18px;
     line-height: 30px;
   }
@@ -1728,7 +1734,7 @@ html:not(.fonts-ready) .hero-logo h1 > span {
     line-height: 21px;
   }
 
-  .site-footer .contact-links a:last-child {
+  .site-footer .contact-links .contact-email {
     line-height: 32px;
   }
 
@@ -1807,11 +1813,13 @@ html:not(.fonts-ready) .hero-logo h1 > span {
     line-height: normal;
   }
 
-  .project-footer .contact-links a {
+  .project-footer .contact-links a,
+  .project-footer .contact-links .contact-email {
     line-height: normal;
   }
 
-  .project-footer .contact-links a {
+  .project-footer .contact-links a,
+  .project-footer .contact-links .contact-email {
     font-size: min(1.667vw, 24px);
   }
 
@@ -2516,7 +2524,8 @@ html:not(.fonts-ready) .hero-logo h1 > span {
     gap: 0.417vw;
   }
 
-  .contact-links a {
+  .contact-links a,
+  .contact-links .contact-email {
     font-size: 1.667vw;
   }
 
@@ -2545,4 +2554,16 @@ html:not(.fonts-ready) .hero-logo h1 > span {
   .contacts .contact-lockup p {
     left: 4.097vw;
   }
+}
+
+.contact-email {
+  margin: 0;
+  cursor: text;
+  user-select: all;
+  -webkit-user-select: all;
+}
+
+.contact-email::selection {
+  color: #9a1f1f;
+  background: #e8d1a7;
 }
