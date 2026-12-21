@@ -1,11 +1,24 @@
 {
   "title": "Follow Yourself, Not Comments",
-  "pageTitle": "Follow Yourself, Not Comments",
+  "pageTitle": "Follow Yourself, \nNot Comments",
   "order": 7,
   "draft": false,
-  "cover": "/uploads/Screenshot 2026-12-21 at 15.36.02.png",
+  "cover": "/uploads/Screenshot 2026-12-21 at 16.11.02.png",
   "story": "As a telco brand providing a strong internet connection, Tele2 also believes in making that connection meaningful. When teaming up with NotPerfect and Tele2 on the back-to-school campaign, we understood how important it is for young people to express their looks, beliefs and interests freely, without worrying about being judged.\n\nBut the internet isn’t always the kindest place. All that judgement can hit especially hard when you’re young and still figuring out who you are, what you stand for and where you want to go.\n\nWith this campaign, we wanted to encourage young people to trust themselves, follow their own path and not let negative comments get in the way.",
-  "credits": "Client: Tele2\nAgency: NotPerfect\nCreative Director and Copywriter: Klinta Verbele\nCo-creative: Gustavs Ķibilds\nArt Director: Aleksandra Prohorenkova\nProduction Studio: Film NAKED\nDirector: Jānis Nords",
-  "awards": "Adwrads – Silver x2",
-  "media": []
+  "credits": "Client: Tele2\nAgency: NotPerfect\nCreative Director and Copywriter: Klinta Verbele\nCo-creative: Gustavs Ķibilds\nArt Director: Aleksandra Prohorenkova\nProduction Studio: Film NAKED\nProducer: Ināra Šumeiko\nDirector: Jānis Nords",
+  "awards": "Adwards – Silver x2",
+  "media": [
+    {
+      "type": "video",
+      "label": "CAMPAIGN VIDEO",
+      "url": "https://vimeo.com/554302052",
+      "poster": "/uploads/Screenshot 2026-12-21 at 16.25.50.png"
+    },
+    {
+      "type": "video",
+      "label": "CASE FILM",
+      "url": "https://vimeo.com/559744568",
+      "poster": "/uploads/Screenshot 2026-12-21 at 16.27.53.png"
+    }
+  ]
 }
