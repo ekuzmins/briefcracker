@@ -2462,3 +2462,87 @@ html:not(.fonts-ready) .hero-logo h1 > span {
     height: 44px;
   }
 }
+
+/* Footer scales with the screen between tablet and full desktop width */
+@media (min-width: 901px) and (max-width: 1439px) {
+  .contacts,
+  .project-footer {
+    height: 34.861vw;
+    padding: 0;
+  }
+
+  .contacts .section-label,
+  .project-footer .section-label {
+    position: absolute;
+    top: 7.292vw;
+    left: 5.556vw;
+    font-size: 1.528vw;
+  }
+
+  .contact-row,
+  .project-footer-row {
+    position: absolute;
+    inset: 0;
+    display: block;
+    height: 100%;
+    margin: 0;
+  }
+
+  .contact-lockup,
+  .project-footer-row .contact-lockup {
+    position: absolute;
+    top: 13.819vw;
+    left: 5.694vw;
+    width: 24.931vw;
+    height: 7.361vw;
+  }
+
+  .contact-lockup p {
+    top: 0;
+    left: 4.097vw;
+    font-size: 1.806vw;
+  }
+
+  .contact-lockup img {
+    top: 0.833vw;
+    width: 24.931vw;
+    height: auto;
+  }
+
+  .contact-links {
+    position: absolute;
+    top: 13.819vw;
+    left: 43.194vw;
+    gap: 0.417vw;
+  }
+
+  .contact-links a {
+    font-size: 1.667vw;
+  }
+
+  .contact-intro {
+    max-width: 31.181vw;
+    margin-bottom: 0.972vw;
+    font-size: 1.25vw;
+  }
+
+  .contact-photo,
+  .project-footer-row .contact-photo {
+    position: absolute;
+    top: 10.556vw;
+    right: auto;
+    left: 79.722vw;
+    width: 14.722vw;
+    height: 14.722vw;
+  }
+}
+
+@media (min-width: 701px) and (max-width: 1439px) {
+  .contacts .contact-lockup {
+    left: 5.694vw;
+  }
+
+  .contacts .contact-lockup p {
+    left: 4.097vw;
+  }
+}

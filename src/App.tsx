@@ -246,7 +246,7 @@ function ContactLinks() {
       <a href="https://www.linkedin.com/in/klinta-verbele-41279a3a/" target="_blank" rel="noreferrer">
         LinkedIn
       </a>
-      <a href="mailto:klintaverbele@gmail.com">klintaverbele@gmail.com</a>
+      <a href="mailto:klinta.verbele@gmail.com">klinta.verbele@gmail.com</a>
     </div>
   );
 }
