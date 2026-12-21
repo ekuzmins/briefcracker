@@ -238,6 +238,11 @@ function FooterWordmark() {
 function ContactLinks() {
   return (
     <div className="contact-links" data-reveal="text" data-reveal-delay="120">
+      <p className="contact-intro">
+        Here’s me, the Briefcracker.
+        <br />
+        Let’s get in touch and crack your next creative brief!
+      </p>
       <a href="https://www.linkedin.com/in/klinta-verbele-41279a3a/" target="_blank" rel="noreferrer">
         LinkedIn
       </a>

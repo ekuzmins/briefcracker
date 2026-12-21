@@ -717,7 +717,16 @@ html:not(.fonts-ready) .hero-logo h1 > span {
   left: 542px;
   display: flex;
   flex-direction: column;
-  gap: 19px;
+  gap: 6px;
+}
+
+.contact-intro {
+  max-width: 449px;
+  margin: 0 0 14px;
+  font-family: "DM Sans:Light", sans-serif;
+  font-size: 18px;
+  font-weight: 300;
+  line-height: normal;
 }
 
 .contact-links a {
@@ -1051,11 +1060,17 @@ html:not(.fonts-ready) .hero-logo h1 > span {
     position: absolute;
     top: 13.819vw;
     left: 43.194vw;
-    gap: 1.319vw;
+    gap: 0.417vw;
   }
 
   .contact-links a {
     font-size: 1.667vw;
+  }
+
+  .contact-intro {
+    max-width: 31.181vw;
+    margin-bottom: 0.972vw;
+    font-size: 1.25vw;
   }
 
   .contact-photo,
@@ -1385,6 +1400,14 @@ html:not(.fonts-ready) .hero-logo h1 > span {
     line-height: 30px;
   }
 
+  .contacts .contact-intro,
+  .project-footer .contact-intro {
+    max-width: 320px;
+    margin-bottom: 12px;
+    font-size: 15px;
+    line-height: 21px;
+  }
+
   .contacts .contact-photo,
   .project-footer .project-footer-row .contact-photo {
     position: static;
@@ -1693,6 +1716,18 @@ html:not(.fonts-ready) .hero-logo h1 > span {
     line-height: 30px;
   }
 
+  .site-footer .contact-intro,
+  .project-footer .contact-intro {
+    position: absolute;
+    top: -119px;
+    left: 132px;
+    width: min(210px, calc(100vw - 180px));
+    max-width: none;
+    margin: 0;
+    font-size: 15px;
+    line-height: 21px;
+  }
+
   .site-footer .contact-links a:last-child {
     line-height: 32px;
   }
@@ -1762,7 +1797,18 @@ html:not(.fonts-ready) .hero-logo h1 > span {
     position: absolute;
     top: 13.819vw;
     left: 43.194vw;
-    gap: 1.319vw;
+    gap: 0.417vw;
+  }
+
+  .project-footer .contact-intro {
+    max-width: 31.181vw;
+    margin-bottom: 0.972vw;
+    font-size: min(1.25vw, 18px);
+    line-height: normal;
+  }
+
+  .project-footer .contact-links a {
+    line-height: normal;
   }
 
   .project-footer .contact-links a {
