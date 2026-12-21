@@ -710,6 +710,12 @@ export default function App() {
   const routeRef = useRef(route);
   routeRef.current = route;
 
+  // Tab title follows the page, matching what search engines and link previews show
+  useEffect(() => {
+    const project = route.name === "project" ? findProject(route.slug) : undefined;
+    document.title = project ? `${project.title} – Klinta Verbele` : "Klinta Verbele – Briefcracker";
+  }, [route]);
+
   useEffect(() => {
     const syncRoute = () => {
       const target = readRoute();
