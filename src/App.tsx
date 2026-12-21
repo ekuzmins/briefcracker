@@ -325,7 +325,7 @@ function LandingPage({
           </a>
           <nav aria-label="Main navigation">
             <a href="#works" onClick={(event) => scrollToSection(event, "works")}>
-              WORKS
+              WORK
             </a>
             <a href="#contacts" onClick={(event) => scrollToSection(event, "contacts")}>
               CONTACTS
@@ -415,7 +415,7 @@ function LandingPage({
 
       <section className="works" id="works">
         <p className="section-label" data-reveal="text">
-          WORKS
+          WORK
         </p>
         <p className="works-intro" data-reveal="text" data-reveal-delay="80">
           Take a look at some nuts I cracked
@@ -591,7 +591,7 @@ function ProjectPage({
                 onBack();
               }}
             >
-              WORKS
+              WORK
             </a>
             <a
               href="#project-contacts"
