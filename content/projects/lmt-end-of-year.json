@@ -10,21 +10,21 @@
   "media": [
     {
       "type": "video",
-      "label": "2025 | INSTRUMENTS OF WINTER",
+      "label": "2025 | NOTHING STARTS UNTIL YOU START",
+      "url": "https://youtu.be/Pdc_UqbAnBU",
+      "poster": "/uploads/lmt-2025.jpg"
+    },
+    {
+      "type": "video",
+      "label": "2024 | INSTRUMENTS OF WINTER",
       "url": "https://youtu.be/fCg6_YwXBz4",
       "poster": "/uploads/Screenshot 2026-12-20 at 22.07.37.png"
     },
     {
       "type": "video",
-      "label": "2024 | WE'RE GREAT",
+      "label": "2023 | WE'RE GREAT",
       "url": "https://www.youtube.com/watch?v=FOC3cSg3dZ4",
       "poster": "/uploads/Screenshot 2026-12-20 at 22.12.45.png"
-    },
-    {
-      "type": "video",
-      "label": "2025 | NOTHING STARTS UNTIL YOU START",
-      "url": "https://youtu.be/Pdc_UqbAnBU",
-      "poster": "/uploads/lmt-2025.jpg"
     }
   ]
 }
