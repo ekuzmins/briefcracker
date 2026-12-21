@@ -15,15 +15,21 @@
       "poster": "/uploads/Screenshot 2026-12-18 at 12.40.59.png"
     },
     {
-      "type": "image",
-      "label": "",
-      "image": "/uploads/Various (1).jpg",
-      "alt": ""
+      "type": "video",
+      "label": "CAMPAIGN VIDEO",
+      "url": "https://www.youtube.com/watch?v=_mnhTbzR6AY",
+      "poster": ""
     },
     {
       "type": "image",
       "label": "",
       "image": "/uploads/Launch.jpg",
+      "alt": ""
+    },
+    {
+      "type": "image",
+      "label": "",
+      "image": "/uploads/Various (1).jpg",
       "alt": ""
     },
     {
