@@ -742,7 +742,8 @@ html:not(.fonts-ready) .hero-logo h1 > span {
 }
 
 .contact-links a:hover,
-.contact-links a:focus-visible {
+.contact-links a:focus-visible,
+.contact-links .contact-email:hover {
   opacity: 0.6;
 }
 
@@ -2561,9 +2562,4 @@ html:not(.fonts-ready) .hero-logo h1 > span {
   cursor: text;
   user-select: all;
   -webkit-user-select: all;
-}
-
-.contact-email::selection {
-  color: #9a1f1f;
-  background: #e8d1a7;
 }
