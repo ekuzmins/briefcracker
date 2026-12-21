@@ -1,0 +1,24 @@
+{
+  "title": "Parade of the Brightest Content",
+  "pageTitle": "Parade of the Brightest Content",
+  "order": 6,
+  "draft": false,
+  "cover": "/uploads/DSC02182.jpg",
+  "story": "Placeholder",
+  "credits": "Client: LMT\nAgency: Magic\n\nCreative Director: Klinta Verbele\nCo-creative Director: Edgars Kuzmins\nCopywriter: Klinta Verbele\nArt Director: Harijs Grundmanis\nProduction Studio: Film Angels Productions\nDirectort: Jānis Nords",
+  "awards": "Adwards - Gold, Silver",
+  "media": [
+    {
+      "type": "video",
+      "label": "CAMPAIGN VIDEO",
+      "url": "https://youtu.be/lXIf1FvRXhk",
+      "poster": ""
+    },
+    {
+      "type": "video",
+      "label": "CASE FILM",
+      "url": "https://youtu.be/Yzh_zHyb99M",
+      "poster": ""
+    }
+  ]
+}
