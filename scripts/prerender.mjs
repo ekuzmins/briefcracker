@@ -64,20 +64,22 @@ const person = {
   image: `${SITE}/assets/klinta-portrait.webp`,
 };
 
-function head({ title, description, url, image, type, jsonld }) {
+function head({ title, description, url, image, type, jsonld, shareTitle = title, shareDescription = description }) {
   return [
     `<title>${esc(title)}</title>`,
     `<meta name="description" content="${esc(description)}" />`,
     `<link rel="canonical" href="${esc(url)}" />`,
     `<meta property="og:type" content="${type}" />`,
     `<meta property="og:site_name" content="Briefcracker – Klinta Verbele" />`,
-    `<meta property="og:title" content="${esc(title)}" />`,
-    `<meta property="og:description" content="${esc(description)}" />`,
+    `<meta property="og:title" content="${esc(shareTitle)}" />`,
+    `<meta property="og:description" content="${esc(shareDescription)}" />`,
     `<meta property="og:url" content="${esc(url)}" />`,
     `<meta property="og:image" content="${esc(image)}" />`,
+    `<meta property="og:image:width" content="1200" />`,
+    `<meta property="og:image:height" content="630" />`,
     `<meta name="twitter:card" content="summary_large_image" />`,
-    `<meta name="twitter:title" content="${esc(title)}" />`,
-    `<meta name="twitter:description" content="${esc(description)}" />`,
+    `<meta name="twitter:title" content="${esc(shareTitle)}" />`,
+    `<meta name="twitter:description" content="${esc(shareDescription)}" />`,
     `<meta name="twitter:image" content="${esc(image)}" />`,
     `<script type="application/ld+json">${JSON.stringify(jsonld).replace(/</g, "\\u003c")}</script>`,
   ].join("\n    ");
@@ -134,6 +136,8 @@ writeFileSync(
     {
       title: HOME_TITLE,
       description: HOME_DESCRIPTION,
+      shareTitle: "Hire a Briefcracker",
+      shareDescription: "Klinta Verbele – Creative director",
       url: pageUrl(),
       image: SHARE_IMAGE,
       type: "website",
