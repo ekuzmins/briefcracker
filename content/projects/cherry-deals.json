@@ -10,27 +10,27 @@
   "media": [
     {
       "type": "video",
-      "label": "",
+      "label": "BLACK FRIDAY",
       "url": "https://youtu.be/vj-EOoWYy6U",
       "poster": "/uploads/Screenshot 2026-12-20 at 19.08.41.png"
     },
     {
       "type": "video",
-      "label": "",
-      "url": "https://youtu.be/pG7SiJDtvkI",
-      "poster": "/uploads/Screenshot 2026-12-20 at 19.10.05.png"
+      "label": "LOVE IS IN THE AIR",
+      "url": "https://youtu.be/_aovb5_6oLE",
+      "poster": "/uploads/Screenshot 2026-12-20 at 19.11.54.png"
     },
     {
       "type": "video",
-      "label": "",
+      "label": "WORLD IS YOUR STAGE",
       "url": "https://youtu.be/AXMH0vWg4m0",
       "poster": "/uploads/Screenshot 2026-12-20 at 20.21.12.png"
     },
     {
       "type": "video",
-      "label": "",
-      "url": "https://youtu.be/_aovb5_6oLE",
-      "poster": "/uploads/Screenshot 2026-12-20 at 19.11.54.png"
+      "label": "EASTER EGGS",
+      "url": "https://youtu.be/pG7SiJDtvkI",
+      "poster": "/uploads/Screenshot 2026-12-20 at 19.10.05.png"
     }
   ]
 }
