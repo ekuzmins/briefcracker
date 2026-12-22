@@ -22,20 +22,14 @@
     },
     {
       "type": "image",
-      "label": "LAUNCH VISUALS",
+      "label": "VISUALS",
       "image": "/uploads/Launch.jpg",
       "alt": ""
     },
     {
       "type": "image",
-      "label": "SEASONAL VISUALS",
+      "label": "",
       "image": "/uploads/Various (1).jpg",
-      "alt": ""
-    },
-    {
-      "type": "image",
-      "label": "NEW TARIFFS",
-      "image": "/uploads/Tariffs.jpg",
       "alt": ""
     }
   ]
