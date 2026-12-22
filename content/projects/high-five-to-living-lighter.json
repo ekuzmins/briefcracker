@@ -21,14 +21,8 @@
       "poster": "/uploads/Screenshot 2026-12-22 at 12.01.29.png"
     },
     {
-      "type": "image",
-      "label": "",
-      "image": "/uploads/Billboard_48x14_ft_Mockup_1-4.jpg",
-      "alt": ""
-    },
-    {
       "type": "row",
-      "label": "",
+      "label": "SHORT VIDEOS",
       "items": [
         {
           "type": "video",
@@ -61,6 +55,12 @@
           "poster": "/uploads/Screenshot 2026-12-22 at 12.29.09.png"
         }
       ]
+    },
+    {
+      "type": "image",
+      "label": "",
+      "image": "/uploads/Billboard_48x14_ft_Mockup_1-4.jpg",
+      "alt": ""
     }
   ]
 }
