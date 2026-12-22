@@ -14,7 +14,7 @@ const LINKEDIN = "https://www.linkedin.com/in/klinta-verbele-41279a3a/";
 const SHARE_IMAGE = `${SITE}/og-image.jpg`;
 const HOME_TITLE = "Klinta Verbele – Briefcracker";
 const HOME_DESCRIPTION =
-  "Klinta Verbele – independent creative director and writer with more than 10 years of experience in cracking advertising briefs. Portfolio of campaigns, films and ideas.";
+  "Klinta Verbele – independent creative director and writer with more than 10 years of experience in cracking creative briefs. Portfolio of campaigns, films and ideas.";
 
 const dist = "dist";
 const template = readFileSync(join(dist, "index.html"), "utf8");
@@ -97,7 +97,7 @@ function homeBody() {
   return `<main ${hidden}>
 <h1>Hire a Briefcracker – ${NAME}</h1>
 <p>A long-known tale is coming up – new year, new projects. Briefs of various sizes will be rolling in! Sometimes so many at the time it’ll get hard to crack them open without extra help.</p>
-<p>${NAME} – independent creative director and writer with more than 10 years of experience in cracking advertising briefs – will be at your service.</p>
+<p>${NAME} – independent creative director and writer with more than 10 years of experience in cracking creative briefs – will be at your service.</p>
 <p>Let the Briefcracker help you not to go nuts in 2027. May your next year be more of a dream than a nightmare!</p>
 <section><h2>Work</h2><ul>${list}</ul></section>
 ${contacts}

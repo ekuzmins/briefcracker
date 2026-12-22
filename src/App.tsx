@@ -409,7 +409,7 @@ function LandingPage({
         <div className="about-copy">
           <p className="about-first" data-reveal="text">
             Klinta Verbele – independent creative director and writer with more than 10 years of
-            experience in cracking advertising briefs – will be at your service.
+            experience in cracking creative briefs – will be at your service.
           </p>
           <p className="about-second" data-reveal="text" data-reveal-delay="100">
             Let the Briefcracker help you not to go nuts in 2027. May your next year be more of a
