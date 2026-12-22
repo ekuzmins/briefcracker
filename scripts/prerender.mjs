@@ -11,7 +11,7 @@ const SITE = "https://briefcracker.com";
 const NAME = "Klinta Verbele";
 const EMAIL = "klinta.verbele@gmail.com";
 const LINKEDIN = "https://www.linkedin.com/in/klinta-verbele-41279a3a/";
-const SHARE_IMAGE = `${SITE}/og-image.jpg`;
+const SHARE_IMAGE = `${SITE}/share-briefcracker.jpg`;
 const HOME_TITLE = "Klinta Verbele – Briefcracker";
 const HOME_DESCRIPTION =
   "Klinta Verbele – independent creative director and writer with more than 10 years of experience in cracking creative briefs. Portfolio of campaigns, films and ideas.";
