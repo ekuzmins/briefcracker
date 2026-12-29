@@ -372,7 +372,7 @@ function LandingPage({
 
           <p className="hero-description" data-reveal="text" data-reveal-delay="220">
             A long-known tale is coming up – new year, new projects. Briefs of various sizes will be
-            rolling in! Sometimes so many at the time it’ll get hard to crack them open without
+            rolling in! Sometimes so many at a time it’ll get hard to crack them open without
             extra help.
           </p>
 

@@ -96,7 +96,7 @@ function homeBody() {
     .join("");
   return `<main ${hidden}>
 <h1>Hire a Briefcracker – ${NAME}</h1>
-<p>A long-known tale is coming up – new year, new projects. Briefs of various sizes will be rolling in! Sometimes so many at the time it’ll get hard to crack them open without extra help.</p>
+<p>A long-known tale is coming up – new year, new projects. Briefs of various sizes will be rolling in! Sometimes so many at a time it’ll get hard to crack them open without extra help.</p>
 <p>${NAME} – independent creative director and writer with more than 10 years of experience in cracking creative briefs – will be at your service.</p>
 <p>Let the Briefcracker help you not to go nuts in 2027. May your next year be more of a dream than a nightmare!</p>
 <section><h2>Work</h2><ul>${list}</ul></section>
