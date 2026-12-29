@@ -252,7 +252,6 @@ function ContactLinks() {
 }
 
 const marqueeMessages = [
-  "Merry Christmas",
   "Happy New Year",
   "Don't go nuts in 2027",
   "Hire a Briefcracker",
@@ -262,7 +261,7 @@ function FooterMarquee() {
   return (
     <footer
       className="marquee"
-      aria-label="Merry Christmas, Happy New Year, Don't go nuts in 2027, Hire a Briefcracker"
+      aria-label="Happy New Year, Don't go nuts in 2027, Hire a Briefcracker"
     >
       <div className="marquee-track">
         {[0, 1].map((group) => (
